@@ -44,7 +44,7 @@ def record_sparql_rows() -> list:
     """Return the job's SparqlQuery.select() rows for CASES."""
     query = SPARQL % ' '.join(f'wd:{qid}' for qid in CASES)
     wdqs = SparqlQuery(
-        endpoint='https://query.wikidata.org/sparql',
+        endpoint='https://query-next.wikidata.org/sparql',
         entity_url='http://www.wikidata.org/entity/',
     )
     return wdqs.select(query)

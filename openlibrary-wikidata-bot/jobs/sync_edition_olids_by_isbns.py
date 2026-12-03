@@ -12,6 +12,10 @@ from olclient import OpenLibrary
 import pywikibot
 from pywikibot.data.sparql import SparqlQuery
 
+# The main endpoint (query.wikidata.org) times out on QUERY
+WDQS_ENDPOINT = 'https://query-next.wikidata.org/sparql'
+WDQS_ENTITY_URL = 'http://www.wikidata.org/entity/'
+
 QUERY = """
 SELECT ?item ?isbn
 WHERE {
@@ -79,7 +83,7 @@ def sync_edition_olids_by_isbns(dry_run=False, limit=None):
     """
     wd = pywikibot.Site("wikidata", "wikidata")
     wd_repo = wd.data_repository()
-    wdqs = SparqlQuery()  # Wikidata Query Service
+    wdqs = SparqlQuery(endpoint=WDQS_ENDPOINT, entity_url=WDQS_ENTITY_URL)
 
     ol = OpenLibrary()
 
