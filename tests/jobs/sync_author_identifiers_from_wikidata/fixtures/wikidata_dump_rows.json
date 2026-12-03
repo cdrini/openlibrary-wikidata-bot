@@ -1,0 +1,1274 @@
+{
+  "Q30174484": {
+    "item": {
+      "id": "Q30174484",
+      "statements": {
+        "P214": [
+          {
+            "id": "Q30174484$bda663d4-5929-44d1-b9dc-0ee8e959ad3f",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "bb1b00b07c251483daffd891fd4fa94a7f9880f3",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q54919"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P214",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "53649752"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2024-01-10T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P887",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q115111315"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "53649752"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q30174484$69724DD1-DE8E-4AE2-94CE-A13BAE300D4A",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL10649806A"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-10-26 18:16:28.553137"
+  },
+  "Q1342895": {
+    "item": {
+      "id": "Q1342895",
+      "statements": {
+        "P214": [
+          {
+            "id": "q1342895$E83F34D3-9125-4E12-8DCC-F579B2C6E774",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P143",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q328"
+                    }
+                  }
+                ]
+              },
+              {
+                "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P143",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q48183"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "59117742"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "q1342895$DDA1D4E5-F70D-4C07-BDB4-DAA7FB083820",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fbc824608bf047fcbfb803c1b0f98e66f4372207",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q423048"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000063057865"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "q1342895$E68930F0-EB85-4F54-99F4-DD7C99557E30",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P143",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q48183"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "nr96044171"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q1342895$C2CECEB2-6A92-433C-803B-630922D9E820",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1033063A"
+            }
+          }
+        ],
+        "P396": [
+          {
+            "id": "Q1342895$9A755463-38DD-4ED7-8E8D-F6354E8C09B9",
+            "rank": "normal",
+            "qualifiers": [
+              {
+                "property": {
+                  "id": "P1810",
+                  "data_type": "string"
+                },
+                "value": {
+                  "type": "value",
+                  "content": "Adelswärd Fersen, Jacques : d'"
+                }
+              }
+            ],
+            "references": [],
+            "property": {
+              "id": "P396",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "CFIV121643"
+            }
+          }
+        ],
+        "P345": [
+          {
+            "id": "Q1342895$203d0c74-48ef-0144-de8e-2846faa15a6a",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P345",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "nm4756937"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-11-14 17:31:43.69237"
+  },
+  "Q2773193": {
+    "item": {
+      "id": "Q2773193",
+      "statements": {
+        "P214": [
+          {
+            "id": "Q2773193$EA0E4A7C-5414-4E04-BA9E-543F65027BD4",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "48177493"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "Q2773193$3679EB76-382A-48B8-89A2-75F5EA3844E0",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000035970403"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q2773193$BF84C8D1-C597-4304-A64D-663BB879179B",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "n84207414"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q2773193$6f8f0982-48b6-23c7-a110-05788df17cb9",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL103823A"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-10-16 01:13:55.231254"
+  },
+  "Q103405041": {
+    "item": {
+      "id": "Q103405041",
+      "statements": {
+        "P648": [
+          {
+            "id": "Q103405041$B0DB0BC3-029F-4A5D-8D50-04D8887D250B",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data-type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1007046A"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2024-05-24 17:12:29.301129"
+  },
+  "Q17380372": {
+    "item": {
+      "id": "Q17380372",
+      "statements": {
+        "P214": [
+          {
+            "id": "Q17380372$67B525D1-0BC9-4111-9644-7F74F2BD8348",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "ad3713df772ae88af6a7458d084a40ad20b226d6",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q54919"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2015-08-06T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "9343149068556465730006"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q17380372$273DBB09-CE18-498A-BB29-BA7EB84F153E",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "n2006052500"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "Q17380372$3B111FBF-35E4-4B87-96F8-A9CF0E2ED6F0",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000036603218"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q17380372$60684ACF-1ECA-4EF1-90D9-43F1FCE30221",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1063180A"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-10-25 18:35:47.707364"
+  },
+  "Q25675725": {
+    "item": {
+      "id": "Q25675725",
+      "statements": {
+        "P214": [
+          {
+            "id": "Q25675725$40285afb-45a0-a8c1-239d-287049ef1fea",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "10711065"
+            }
+          },
+          {
+            "id": "Q25675725$248153e1-4b89-10d2-5610-c43142ad72d5",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "2649263"
+            }
+          },
+          {
+            "id": "Q25675725$410979fb-4502-e7c0-bb95-208ca9fe52d2",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "313159474325127662766"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q25675725$3bce1fb5-453c-fbc5-a278-8ad689523c8f",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL10817297A"
+            }
+          }
+        ],
+        "P2607": [
+          {
+            "id": "Q25675725$4fc7429d-4385-bf1b-860d-c0baa309d168",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P2607",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "298eab92-427d-4114-a93a-878b88a312f1"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-11-28 17:22:24.013432"
+  },
+  "Q48977835": {
+    "item": {
+      "id": "Q48977835",
+      "statements": {
+        "P648": [
+          {
+            "id": "Q48977835$DFC8430D-A99C-4F87-9D29-DDDB699BC167",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL6314729A"
+            }
+          },
+          {
+            "id": "Q48977835$F4F6FDC7-5732-446B-9F11-E6631CE529C0",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1051276A"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "Q48977835$8C829FED-37B1-4070-9DED-DEE267CBEB8B",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000042952086"
+            }
+          }
+        ],
+        "P214": [
+          {
+            "id": "Q48977835$4AE121A3-7E1F-43E4-B15D-91DBF9009144",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "823329183df5bb3dc3fd4ab21cdf1e84171e12bb",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q3294867"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P2163",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "390602"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2019-01-04T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "16827689"
+            }
+          },
+          {
+            "id": "Q48977835$11ca118f-4909-b0bd-fadb-8a37bac8b24e",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "310573268"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q48977835$A394CE96-B854-43C3-B435-42357A45F5B7",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "823329183df5bb3dc3fd4ab21cdf1e84171e12bb",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q3294867"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P2163",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "390602"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2019-01-04T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "no97025034"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2025-08-07 13:18:46.119298"
+  },
+  "Q5243006": {
+    "item": {
+      "id": "Q5243006",
+      "statements": {
+        "P214": [
+          {
+            "id": "q5243006$5C15EBF4-7B7D-4E4B-B624-64D4587B35AA",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P143",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q328"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "60681607"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "q5243006$6FF7C410-5B20-447E-89EA-5E832CB62A4F",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fbc824608bf047fcbfb803c1b0f98e66f4372207",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q423048"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000082458621"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q5243006$81A33F25-FBF2-4B3A-9B73-751F4B31DDA9",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "2869619b4fdf8032d5f43852f71eb7c190fae0dc",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q3294867"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P2163",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "1528088"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2016-11-22T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "n89265711"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q5243006$F5A7CF99-7B1C-41E0-BBAF-3EC2E59BD4AC",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL108038A"
+            }
+          },
+          {
+            "id": "Q5243006$592D4744-0FB2-4C16-8676-CA096B3D67AD",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1184652A"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-11-01 20:17:40.854817"
+  },
+  "Q16037615": {
+    "item": {
+      "id": "Q16037615",
+      "statements": {
+        "P648": [
+          {
+            "id": "Q16037615$D6699A44-3E76-4523-9D7B-9A0200643BC9",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1037926A"
+            }
+          },
+          {
+            "id": "Q16037615$867D5A21-9503-4E96-9C45-535FC117FEE6",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL6630423A"
+            }
+          },
+          {
+            "id": "Q16037615$71780629-0B96-4093-A735-95ACDE6E0DAA",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL6638628A"
+            }
+          }
+        ],
+        "P214": [
+          {
+            "id": "Q16037615$BA4E7A11-0CB0-41F5-AAF8-D200CA99ED2B",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "f5347e9b259c25d18459075f5507554d9b5df274",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2017-10-15T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q54919"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "53271309"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q16037615$10205608-711C-4444-8069-760630CBC7F7",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "695684a5c7f3fc037c6855c15579e1aa3008dd02",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P214",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "53271309"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2017-10-15T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q54919"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "n88652656"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "Q16037615$E5019DDC-73F9-4D5C-BAA6-055D19106E6F",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000029213086"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-11-16 19:06:01.784629"
+  },
+  "Q6139777": {
+    "item": {
+      "id": "Q6139777",
+      "statements": {
+        "P214": [
+          {
+            "id": "q6139777$EEC8E37C-53D9-4ADE-8FF5-AB9A2A0D185D",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P143",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q328"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P214",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "2480009"
+            }
+          }
+        ],
+        "P213": [
+          {
+            "id": "q6139777$F51E5CD9-E7C5-4450-9802-E72ACD6AC75A",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "fbc824608bf047fcbfb803c1b0f98e66f4372207",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q423048"
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P213",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "0000000110352286"
+            }
+          }
+        ],
+        "P244": [
+          {
+            "id": "Q6139777$379E7CBB-0DED-4484-A385-9C2EA4863C2A",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [
+              {
+                "hash": "ae4ac77f05003a4a32885903724aa6366113403b",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P248",
+                      "data_type": "wikibase-item"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "Q3294867"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P2163",
+                      "data_type": "external-id"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": "11361"
+                    }
+                  },
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2016-11-23T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P244",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "n50033687"
+            }
+          }
+        ],
+        "P1938": [
+          {
+            "id": "Q6139777$819BCDD1-3779-4CFB-A531-096933A9C76F",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P1938",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "42023"
+            }
+          }
+        ],
+        "P648": [
+          {
+            "id": "Q6139777$367E256B-2D30-41D1-AD3A-F7678C2CD778",
+            "rank": "normal",
+            "qualifiers": [],
+            "references": [],
+            "property": {
+              "id": "P648",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "OL1023453A"
+            }
+          }
+        ],
+        "P396": [
+          {
+            "id": "Q6139777$8088AEB7-3203-4ADA-BD38-AA155F13E320",
+            "rank": "normal",
+            "qualifiers": [
+              {
+                "property": {
+                  "id": "P1810",
+                  "data_type": "string"
+                },
+                "value": {
+                  "type": "value",
+                  "content": "Miller, James <1706-1744>"
+                }
+              }
+            ],
+            "references": [
+              {
+                "hash": "374bd8b55edb1b61d1520b9a625696e239a84fd1",
+                "parts": [
+                  {
+                    "property": {
+                      "id": "P813",
+                      "data_type": "time"
+                    },
+                    "value": {
+                      "type": "value",
+                      "content": {
+                        "time": "+2026-11-12T00:00:00Z",
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "property": {
+              "id": "P396",
+              "data_type": "external-id"
+            },
+            "value": {
+              "type": "value",
+              "content": "SBNV108002"
+            }
+          }
+        ]
+      }
+    },
+    "updated": "2026-11-13 05:37:21.74353"
+  },
+  "Q120804904": {
+    "item": {
+      "id": "Q120804904",
+      "statements": {}
+    },
+    "updated": "2026-03-08 08:53:57.484822"
+  }
+}

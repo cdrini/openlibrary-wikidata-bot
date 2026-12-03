@@ -1,0 +1,412 @@
+{
+  "/authors/OL10649806A.json": {
+    "name": "Kalle Virtapohja",
+    "key": "/authors/OL10649806A",
+    "type": {
+      "key": "/type/author"
+    },
+    "birth_date": "1962",
+    "remote_ids": {
+      "wikidata": "Q30174484"
+    },
+    "latest_revision": 2,
+    "revision": 2,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2022-09-03T20:59:45.166500"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2022-09-03T21:04:59.107869"
+    }
+  },
+  "/authors/OL1033063A.json": {
+    "name": "Adelsward-Fersen, Jacques d' baron",
+    "personal_name": "Adelsward-Fersen, Jacques d'",
+    "title": "baron",
+    "type": {
+      "key": "/type/author"
+    },
+    "remote_ids": {
+      "viaf": "59117742",
+      "isni": "0000000063057865",
+      "lc_naf": "nr96044171",
+      "opac_sbn": "CFIV121643"
+    },
+    "key": "/authors/OL1033063A",
+    "latest_revision": 8,
+    "revision": 8,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-06-12T17:09:34.014366"
+    }
+  },
+  "/authors/OL103823A.json": {
+    "name": "Vinoda Adhvaryu",
+    "personal_name": "Vinoda Adhvaryu",
+    "birth_date": "1926",
+    "type": {
+      "key": "/type/author"
+    },
+    "remote_ids": {
+      "viaf": "48177493",
+      "wikidata": "Q2773193",
+      "isni": "0000000035970403",
+      "lc_naf": "n84207414"
+    },
+    "key": "/authors/OL103823A",
+    "latest_revision": 5,
+    "revision": 5,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-08-01T04:46:57.144916"
+    }
+  },
+  "/authors/OL1007046A.json": {
+    "key": "/authors/OL1007046A",
+    "alternate_names": [
+      "Peters, James F., III",
+      "James F Peters"
+    ],
+    "type": {
+      "key": "/type/author"
+    },
+    "personal_name": "James F. Peters",
+    "name": "James F. Peters",
+    "remote_ids": {
+      "wikidata": "Q108838306"
+    },
+    "latest_revision": 4,
+    "revision": 4,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2021-10-08T17:08:46.031987"
+    }
+  },
+  "/authors/OL1063180A.json": {
+    "name": "William Langford",
+    "personal_name": "William Langford",
+    "remote_ids": {
+      "viaf": "65898364",
+      "wikidata": "Q17380372",
+      "isni": "0000000036603218"
+    },
+    "death_date": "1814",
+    "birth_date": "1744?",
+    "type": {
+      "key": "/type/author"
+    },
+    "key": "/authors/OL1063180A",
+    "latest_revision": 6,
+    "revision": 6,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-07-04T14:34:58.256813"
+    }
+  },
+  "/authors/OL10817297A.json": {
+    "name": "Ioan Mattheu Garipa",
+    "type": {
+      "key": "/type/author"
+    },
+    "alternate_names": [
+      "Giuanne Matzeu Garipa",
+      "Giovanni Matteo Garipa",
+      "Garipa, Giovanni Matteo",
+      "Giuanne Mateu Garipa"
+    ],
+    "remote_ids": {
+      "viaf": "10711065",
+      "wikidata": "Q25675725",
+      "bookbrainz": "298eab92-427d-4114-a93a-878b88a312f1"
+    },
+    "key": "/authors/OL10817297A",
+    "latest_revision": 4,
+    "revision": 4,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2022-10-29T09:27:56.497052"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-06-12T17:15:01.075473"
+    }
+  },
+  "/authors/OL1051276A.json": {
+    "personal_name": "Carvalho, Estevão Leitão de",
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2020-10-09T05:46:29.212391"
+    },
+    "latest_revision": 4,
+    "key": "/authors/OL1051276A",
+    "remote_ids": {
+      "viaf": "16827689",
+      "wikidata": "Q48977835",
+      "isni": "0000000042952086"
+    },
+    "name": "Estevão Leitão de Carvalho",
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "death_date": "1970",
+    "birth_date": "1881",
+    "type": {
+      "key": "/type/author"
+    },
+    "revision": 4
+  },
+  "/authors/OL6314729A.json": {
+    "personal_name": "Estevão Leitão de Carvalho",
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2020-10-09T05:46:29.076174"
+    },
+    "latest_revision": 2,
+    "key": "/authors/OL6314729A",
+    "remote_ids": {
+      "viaf": "16827689",
+      "wikidata": "Q48977835",
+      "isni": "0000000042952086"
+    },
+    "name": "Estevão Leitão de Carvalho",
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-11-03T09:58:58.678509"
+    },
+    "death_date": "1970",
+    "birth_date": "1881",
+    "type": {
+      "key": "/type/author"
+    },
+    "revision": 2
+  },
+  "/authors/OL1184652A.json": {
+    "key": "/authors/OL1184652A",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "location": "/authors/OL108038A",
+    "latest_revision": 5,
+    "revision": 5,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-04-02T16:21:41.939546"
+    }
+  },
+  "/authors/OL108038A.json": {
+    "remote_ids": {
+      "viaf": "60681607",
+      "wikidata": "Q5243006",
+      "isni": "0000000082458621"
+    },
+    "death_date": "1843",
+    "birth_date": "1811",
+    "key": "/authors/OL108038A",
+    "alternate_names": [
+      "Dayā Shankar Kaul Nasīm",
+      "Daya Shankar Kaul Nasim",
+      "Dayā Shankar Nasīm",
+      "Daya Shankar Nasim"
+    ],
+    "source_records": [
+      "marc:marc_columbia/Columbia-extract-20221130-006.mrc:364034766:795",
+      "marc:harvard_bibliographic_metadata/ab.bib.12.20150123.full.mrc:763879879:407"
+    ],
+    "type": {
+      "key": "/type/author"
+    },
+    "personal_name": "Dayā Shankar Nasīm",
+    "name": "Dayā Shankar Nasīm",
+    "latest_revision": 6,
+    "revision": 6,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-04-02T16:45:40.039831"
+    }
+  },
+  "/authors/OL6638628A.json": {
+    "key": "/authors/OL6638628A",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "location": "/authors/OL6630423A",
+    "latest_revision": 3,
+    "revision": 3,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-06-06T17:02:09.674604"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2022-09-27T21:26:27.209845"
+    }
+  },
+  "/authors/OL6630423A.json": {
+    "key": "/authors/OL6630423A",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "location": "/authors/OL1037926A",
+    "latest_revision": 5,
+    "revision": 5,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-05-31T10:05:52.830632"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-07-18T01:57:24.411708"
+    }
+  },
+  "/authors/OL1037926A.json": {
+    "name": "V. C. Sanborn",
+    "type": {
+      "key": "/type/author"
+    },
+    "birth_date": "1867",
+    "alternate_names": [
+      "Victor Channing 1867- [From Ol Sanborn",
+      "Victor Channing 1867- [from ol Sanborn",
+      "Victor Channing Sanborn",
+      "V. c. 1867-1921 Sanborn"
+    ],
+    "remote_ids": {
+      "viaf": "53271309",
+      "wikidata": "Q16037615",
+      "isni": "0000000029213086",
+      "lc_naf": "n88652656"
+    },
+    "personal_name": "V. C. Sanborn",
+    "source_records": [
+      "amazon:0344479714",
+      "amazon:034250892X",
+      "bwb:9780342508884"
+    ],
+    "death_date": "1921",
+    "key": "/authors/OL1037926A",
+    "latest_revision": 7,
+    "revision": 7,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-10-30T17:08:49.687653"
+    }
+  },
+  "/authors/OL1023453A.json": {
+    "key": "/authors/OL1023453A",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "location": "/authors/OL11968931A",
+    "latest_revision": 8,
+    "revision": 8,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-08-13T11:33:27.843120"
+    }
+  },
+  "/authors/OL11968931A.json": {
+    "name": "James Miller",
+    "bio": {
+      "type": "/type/text",
+      "value": "James Miller (1708–1744), an Oxford-educated vicar who had spent much of the 1730s adapting and writing satires and comedies for the London theatres. Miller is described as having been ‘firm and steadfast in his Principles, ardent in his Friendships, and somewhat precipitate in his Resentments’.-https://www.hyperion-records.co.uk/dw.asp?dc=W7519_67171"
+    },
+    "personal_name": "MILLER, James",
+    "links": [
+      {
+        "title": "Hyperion overview of Joseph and his bretheren; Miller was librettist",
+        "url": "https://www.hyperion-records.co.uk/dw.asp?dc=W7519_67171",
+        "type": {
+          "key": "/type/link"
+        }
+      },
+      {
+        "title": "Dictionary of National Biography",
+        "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Miller,_James_(1706-1744)",
+        "type": {
+          "key": "/type/link"
+        }
+      },
+      {
+        "title": "Prabook",
+        "url": "https://prabook.com/web/james.miller/2190037",
+        "type": {
+          "key": "/type/link"
+        }
+      }
+    ],
+    "remote_ids": {
+      "wikidata": "Q6139777",
+      "viaf": "2480009",
+      "isni": "0000000110352286",
+      "project_gutenberg": "42023",
+      "lc_naf": "n50033687"
+    },
+    "birth_date": "11 Aug 1703",
+    "alternate_names": [
+      "MILLER, James (Rector of Upcerne, Dorset)",
+      "Miller, James, 1706-1744",
+      "Miller, James, 1704-1744",
+      "James Miller English playwright, poet, librettist, and minister",
+      "Miller, James (1703-1744)",
+      "جيمس ميلر",
+      "জেমস মিলার",
+      "Τζέιμς Μίλερ",
+      "Джеймс Миллер",
+      "James 1706-1744 Are These Thin Miller"
+    ],
+    "source_records": [
+      "marc:marc_columbia/Columbia-extract-20221130-010.mrc:94062941:883",
+      "bwb:9781379196716"
+    ],
+    "death_date": "26 Apr 1744",
+    "title": "(Rector of Upcerne, Dorset)",
+    "type": {
+      "key": "/type/author"
+    },
+    "key": "/authors/OL11968931A",
+    "latest_revision": 4,
+    "revision": 4,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2022-12-22T18:08:21.245834"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-10-30T17:07:06.346589"
+    }
+  }
+}

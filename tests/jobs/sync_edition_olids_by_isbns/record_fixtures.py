@@ -6,17 +6,16 @@ services. Run from the repo root:
 
     PYWIKIBOT_NO_USER_CONFIG=1 python tests/jobs/sync_edition_olids_by_isbns/record_fixtures.py
 """
-import json
-import time
+import sys
 from pathlib import Path
 
-import requests
 from pywikibot.data.sparql import SparqlQuery
 
+# Run directly with python, so tests/ isn't on sys.path.
+sys.path.insert(0, str(Path(__file__).parents[2]))
+from recording import create_session, fetch_ol_json, write_fixture  # noqa: E402
+
 FIXTURES_DIR = Path(__file__).parent / 'fixtures'
-OL_BASE_URL = 'https://openlibrary.org'
-USER_AGENT = 'openlibrary-wikidata-bot-tests'
-PAUSE_SECONDS = 1
 
 # Wikidata edition items, chosen for the situation each one exercises.
 CASES = {
@@ -51,14 +50,6 @@ def record_sparql_rows() -> list:
     return wdqs.select(query)
 
 
-def fetch_ol_json(session: requests.Session, path: str) -> dict:
-    """GET an Open Library JSON path, pausing first to stay polite."""
-    time.sleep(PAUSE_SECONDS)
-    response = session.get(OL_BASE_URL + path, timeout=60)
-    response.raise_for_status()
-    return response.json()
-
-
 def record_ol_responses(isbns: list) -> dict:
     """
     Return {path: json} for every OL request the job makes for these ISBNs:
@@ -66,8 +57,7 @@ def record_ol_responses(isbns: list) -> dict:
 
     :param isbns: normalized ISBNs, as the job passes them to olclient
     """
-    session = requests.Session()
-    session.headers['User-Agent'] = USER_AGENT
+    session = create_session()
     responses = {}
     for isbn in isbns:
         path = f'/api/books.json?bibkeys=ISBN:{isbn}'
@@ -87,23 +77,15 @@ def record_ol_responses(isbns: list) -> dict:
     return responses
 
 
-def write_fixture(name: str, data) -> None:
-    """Write data as pretty-printed JSON into the fixtures dir."""
-    path = FIXTURES_DIR / name
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f'Wrote {path}')
-
-
 def main():
-    FIXTURES_DIR.mkdir(exist_ok=True)
     rows = record_sparql_rows()
     missing = set(CASES) - {row['item'].split('/')[-1] for row in rows}
     if missing:
         raise SystemExit(f'Wikidata returned no ISBNs for {sorted(missing)}; pick new cases')
-    write_fixture('wikidata_sparql_rows.json', rows)
+    write_fixture(FIXTURES_DIR, 'wikidata_sparql_rows.json', rows)
 
     isbns = sorted({row['isbn'].replace('-', '').upper() for row in rows})
-    write_fixture('openlibrary_responses.json', record_ol_responses(isbns))
+    write_fixture(FIXTURES_DIR, 'openlibrary_responses.json', record_ol_responses(isbns))
 
 
 if __name__ == '__main__':

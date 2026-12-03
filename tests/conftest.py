@@ -1,6 +1,7 @@
 """
 Fixtures shared by every job's tests. Each job's own directory under
-tests/jobs/ holds its recorded fixtures, fakes, and tests.
+tests/jobs/ holds its tests, fakes (conftest.py), and recorded responses
+(fixtures/).
 """
 import importlib.util
 import json
@@ -46,9 +47,23 @@ def isolate_home(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def ol_responses():
-    """{path: json} of recorded Open Library responses; each job's conftest overrides this."""
-    raise NotImplementedError('define an ol_responses fixture in the job test directory')
+def load_fixture(request):
+    """Return a function loading a JSON file from the requesting test's fixtures/ dir."""
+    fixtures_dir = request.path.parent / 'fixtures'
+
+    def _load_fixture(name: str):
+        return json.loads((fixtures_dir / name).read_text(encoding='utf-8'))
+
+    return _load_fixture
+
+
+@pytest.fixture
+def ol_responses(load_fixture):
+    """
+    {path: json} of the job's recorded Open Library responses. A fresh copy per
+    test, so a test can edit it to build a scenario before running the job.
+    """
+    return load_fixture('openlibrary_responses.json')
 
 
 @pytest.fixture
