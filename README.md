@@ -24,3 +24,17 @@ docker run \
 5. Run the pipeline!
 
 NOTE: This will currently run the only job this bot does. Once there are more jobs, this flow will change (somehow).
+
+## Tests
+
+```sh
+pip install -r requirements-test.txt
+pytest
+```
+
+Tests can't reach the network (`--disable-socket`); they replay real Wikidata/Open Library
+responses recorded in `tests/fixtures/`. To re-record them (sequential, rate-limited requests):
+
+```sh
+PYWIKIBOT_NO_USER_CONFIG=1 python tests/record_fixtures.py
+```
