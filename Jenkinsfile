@@ -50,7 +50,7 @@ pipeline {
       steps {
         withCredentials([usernamePassword(credentialsId: 'openlibrary-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
           // Single-quoted so the shell, not Groovy, expands the credentials
-          shWithProxyCredentials '''
+          sh '''
             mkdir "$PYWIKIBOT_DIR"
             pwb generate_user_files -family:wikidata -lang:wikidata -user:"$USERNAME" -dir:"$PYWIKIBOT_DIR"
             echo 'password_file = "user-password.cfg"' >> "$PYWIKIBOT_DIR/user-config.py"
@@ -61,7 +61,7 @@ pipeline {
           '''
         }
         withCredentials([usernamePassword(credentialsId: 'wikidata-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          shWithProxyCredentials 'python3 configure-openlibrary-client.py'
+          sh 'python3 configure-openlibrary-client.py'
         }
       }
     }
@@ -80,7 +80,7 @@ pipeline {
       }
       steps {
         // Streams and decompresses the dump; fails on HTTP errors and honours HTTPS_PROXY
-        shWithProxyCredentials '''
+        sh '''
           python3 -c 'import gzip, shutil, sys, urllib.request; shutil.copyfileobj(gzip.open(urllib.request.urlopen(sys.argv[1])), sys.stdout.buffer)' \
             "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" > ol_dump_wikidata.tsv
         '''
