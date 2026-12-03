@@ -79,18 +79,6 @@ def fetch_sparql_rows() -> list[dict]:
     return response.json()['results']['bindings']
 
 
-def group_qids_by_work(rows: list[dict]) -> dict[str, set[str]]:
-    """
-    Return {Open Library work key: QIDs of the Wikidata items listing it}.
-
-    :param rows: QUERY result rows
-    """
-    work_qids = defaultdict(set)
-    for row in rows:
-        work_qids['/works/' + row['olid']['value']].add(row['item']['value'].rsplit('/', 1)[-1])
-    return dict(work_qids)
-
-
 def fetch_docs(ol: OpenLibrary, keys: list[str]) -> dict[str, dict]:
     """
     Return {key: doc} for the Open Library keys that exist, a batch at a time.
@@ -105,59 +93,6 @@ def fetch_docs(ol: OpenLibrary, keys: list[str]) -> dict[str, dict]:
     return docs
 
 
-def fetch_resolved_docs(ol: OpenLibrary, keys: list[str]) -> dict[str, dict | None]:
-    """
-    Return {key: doc} for each key, following redirects to the doc they end at.
-    The doc is None if the key, or a redirect along the way, doesn't exist or
-    loops.
-
-    :param ol: Open Library client
-    :param keys: Open Library keys, e.g. /works/OL1W
-    """
-    docs = fetch_docs(ol, keys)
-    while missing := sorted({
-        doc['location'] for doc in docs.values()
-        if doc and doc['type']['key'] == '/type/redirect' and doc.get('location') and doc['location'] not in docs
-    }):
-        fetched = fetch_docs(ol, missing)
-        # None marks redirect targets that don't exist, so they're not requested again
-        docs.update({key: fetched.get(key) for key in missing})
-
-    def resolve(key):
-        seen = set()
-        while (doc := docs.get(key)) and doc['type']['key'] == '/type/redirect':
-            if key in seen:
-                return None
-            seen.add(key)
-            key = doc.get('location')
-        return doc
-
-    return {key: resolve(key) for key in keys}
-
-
-def resolve_work_qids(ol: OpenLibrary, work_key_qids: dict[str, set[str]]) -> dict[str, tuple[dict, set[str]]]:
-    """
-    Return {Open Library work key: (work doc, QIDs of the Wikidata items listing it)},
-    with redirects followed. Works that can't be found are written to the
-    problems CSV and left out.
-
-    :param ol: Open Library client
-    :param work_key_qids: {Open Library work key: QIDs of the Wikidata items listing it}
-    """
-    works = fetch_resolved_docs(ol, sorted(work_key_qids))
-    work_qids = {}
-    for work_key, qids in work_key_qids.items():
-        work = works[work_key]
-        if work is None:
-            write_problem(work_key, qids, 'openlibrary_work_not_found')
-        elif work['type']['key'] != '/type/work':
-            write_problem(work_key, qids, 'openlibrary_work_not_type_work', work['type']['key'])
-        else:
-            # Works redirecting to the same work pool their QIDs
-            work_qids.setdefault(work['key'], (work, set()))[1].update(qids)
-    return work_qids
-
-
 def sync_work_qids_by_olids(dry_run: bool = False, limit: int | None = None) -> None:
     """
     Find Wikidata items with an Open Library work ID and add their QID to that
@@ -168,9 +103,35 @@ def sync_work_qids_by_olids(dry_run: bool = False, limit: int | None = None) -> 
     """
     ol = OpenLibrary()
 
-    work_key_qids = group_qids_by_work(fetch_sparql_rows())
+    # Group by Open Library work: {work key: QIDs of the Wikidata items listing it}
+    work_key_qids = defaultdict(set)
+    for row in fetch_sparql_rows():
+        work_key_qids['/works/' + row['olid']['value']].add(row['item']['value'].split('/')[-1])
     logger.info("Found %d Open Library works listed on Wikidata", len(work_key_qids))
-    work_qids = resolve_work_qids(ol, work_key_qids)
+
+    # Fetch the works, then the works they redirect to until there are none left;
+    # None marks redirect targets that don't exist, so they're not requested again
+    docs = fetch_docs(ol, sorted(work_key_qids))
+    while targets := sorted({
+        doc['location'] for doc in docs.values()
+        if doc and doc['type']['key'] == '/type/redirect' and doc.get('location') and doc['location'] not in docs
+    }):
+        fetched = fetch_docs(ol, targets)
+        docs.update({key: fetched.get(key) for key in targets})
+
+    # Regroup by the work each key ends at, so works redirecting to the same work pool their QIDs
+    work_qids = {}
+    for work_key, qids in work_key_qids.items():
+        key, seen = work_key, set()
+        while (work := docs.get(key)) and work['type']['key'] == '/type/redirect' and key not in seen:
+            seen.add(key)
+            key = work.get('location')
+        if work is None or work['type']['key'] == '/type/redirect':
+            write_problem(work_key, qids, 'openlibrary_work_not_found')
+        elif work['type']['key'] != '/type/work':
+            write_problem(work_key, qids, 'openlibrary_work_not_type_work', work['type']['key'])
+        else:
+            work_qids.setdefault(work['key'], (work, set()))[1].update(qids)
 
     works_modified = 0
     for work_key, (work, qids) in work_qids.items():

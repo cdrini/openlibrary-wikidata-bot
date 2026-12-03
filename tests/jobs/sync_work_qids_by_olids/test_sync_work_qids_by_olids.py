@@ -27,18 +27,6 @@ def make_redirect(ol_responses, key, location):
     ol_responses[f'{key}.json'] = {'key': key, 'type': {'key': '/type/redirect'}, 'location': location}
 
 
-def test_group_qids_by_work(job, wikidata_rows):
-    assert job.group_qids_by_work(wikidata_rows) == {
-        '/works/OL23867W': {'Q101084630', 'Q11834'},
-        '/works/OL1882190W': {'Q1031337'},
-        '/works/OL1882193W': {'Q1031337'},
-        '/works/OL102487W': {'Q1545259'},
-        '/works/OL10834W': {'Q459303'},
-        '/works/OL2347897W': {'Q486292'},
-        '/works/OL12284422W': {'Q5256514'},
-    }
-
-
 def test_adds_qid_to_work(run_job, ol_server, problems_csv):
     run_job('Q1545259')
 
