@@ -1,4 +1,4 @@
 -r requirements.txt
-pytest==8.4.2
-pytest-socket==0.7.0
+pytest==9.2.0
+pytest-socket==0.8.1
 responses==0.26.3
