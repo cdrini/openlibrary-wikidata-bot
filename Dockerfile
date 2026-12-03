@@ -26,8 +26,8 @@ RUN if [ -n "$APT_MIRROR" ]; then \
 
 WORKDIR /app
 
-# Needed for pywikibot
-RUN pip install --upgrade setuptools
+# Needed for pywikibot; 81+ drops the pkg_resources it imports
+RUN pip install --upgrade "setuptools<81"
 
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt

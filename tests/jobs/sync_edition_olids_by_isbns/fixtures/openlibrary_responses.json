@@ -1,0 +1,606 @@
+{
+  "/api/books.json?bibkeys=ISBN:0198029799": {
+    "ISBN:0198029799": {
+      "bib_key": "ISBN:0198029799",
+      "info_url": "http://openlibrary.org/books/OL46085074M/Oxford_Handbook_of_Epistemology",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL46085074M/Oxford_Handbook_of_Epistemology"
+    }
+  },
+  "/books/OL46085074M.json": {
+    "type": {
+      "key": "/type/edition"
+    },
+    "authors": [
+      {
+        "key": "/authors/OL7484340A"
+      }
+    ],
+    "isbn_13": [
+      "9780198029793"
+    ],
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "lc_classifications": [
+      "BD161.O96 2002"
+    ],
+    "publish_date": "2002",
+    "publishers": [
+      "Oxford University Press, Incorporated"
+    ],
+    "source_records": [
+      "bwb:9780198029793"
+    ],
+    "subjects": [
+      "Knowledge, theory of"
+    ],
+    "title": "Oxford Handbook of Epistemology",
+    "full_title": "Oxford Handbook of Epistemology",
+    "works": [
+      {
+        "key": "/works/OL34037406W"
+      }
+    ],
+    "key": "/books/OL46085074M",
+    "latest_revision": 1,
+    "revision": 1,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2023-01-17T07:25:26.421192"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-01-17T07:25:26.421192"
+    }
+  },
+  "/authors/OL7484340A.json": {
+    "name": "Paul K. Moser",
+    "created": {
+      "type": "/type/datetime",
+      "value": "2019-03-21T03:58:12.440877"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2019-03-21T03:58:12.440877"
+    },
+    "latest_revision": 1,
+    "key": "/authors/OL7484340A",
+    "type": {
+      "key": "/type/author"
+    },
+    "revision": 1
+  },
+  "/api/books.json?bibkeys=ISBN:0656876093": {},
+  "/api/books.json?bibkeys=ISBN:190804067X": {
+    "ISBN:190804067X": {
+      "bib_key": "ISBN:190804067X",
+      "info_url": "http://openlibrary.org/books/OL61977907M/raising_the_next_generation_of_steve_jobs_and_bill_gates",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL61977907M/raising_the_next_generation_of_steve_jobs_and_bill_gates"
+    }
+  },
+  "/books/OL61977907M.json": {
+    "works": [
+      {
+        "key": "/works/OL45494107W"
+      }
+    ],
+    "title": "raising the next generation of steve jobs and bill gates",
+    "publishers": [
+      "Evangel Publisher"
+    ],
+    "publish_date": "2017",
+    "key": "/books/OL61977907M",
+    "type": {
+      "key": "/type/edition"
+    },
+    "identifiers": {},
+    "isbn_13": [
+      "9781908040671"
+    ],
+    "latest_revision": 1,
+    "revision": 1,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2026-05-19T07:39:25.404862"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-05-19T07:39:25.404862"
+    }
+  },
+  "/api/books.json?bibkeys=ISBN:9780198029793": {
+    "ISBN:9780198029793": {
+      "bib_key": "ISBN:9780198029793",
+      "info_url": "http://openlibrary.org/books/OL46085074M/Oxford_Handbook_of_Epistemology",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL46085074M/Oxford_Handbook_of_Epistemology"
+    }
+  },
+  "/api/books.json?bibkeys=ISBN:9780656876099": {},
+  "/api/books.json?bibkeys=ISBN:9780810840041": {
+    "ISBN:9780810840041": {
+      "bib_key": "ISBN:9780810840041",
+      "info_url": "http://openlibrary.org/books/OL25075387M/The_complete_costume_dictionary",
+      "preview": "borrow",
+      "preview_url": "https://archive.org/details/completecostumed0000lewa",
+      "thumbnail_url": "https://covers.openlibrary.org/b/id/7025145-S.jpg"
+    }
+  },
+  "/books/OL25075387M.json": {
+    "publishers": [
+      "Scarecrow Press, Inc."
+    ],
+    "number_of_pages": 624,
+    "covers": [
+      7025145
+    ],
+    "physical_format": "Hardcover",
+    "full_title": "The complete costume dictionary",
+    "lc_classifications": [
+      "GT507 .L49 2011",
+      "GT507.L49 2011"
+    ],
+    "key": "/books/OL25075387M",
+    "authors": [
+      {
+        "key": "/authors/OL7026611A"
+      }
+    ],
+    "publish_places": [
+      "Lanham, Md"
+    ],
+    "isbn_13": [
+      "9780810840041",
+      "9780810877856"
+    ],
+    "pagination": "xi, 579p.",
+    "source_records": [
+      "marc:marc_loc_updates/v39.i43.records.utf8:6154387:724",
+      "marc:marc_loc_updates/v40.i09.records.utf8:5516817:724",
+      "marc:marc_loc_updates/v40.i22.records.utf8:3932464:757",
+      "marc:marc_loc_updates/v40.i26.records.utf8:3212587:757",
+      "marc:marc_loc_updates/v40.i29.records.utf8:3164411:757",
+      "bwb:9780810840041",
+      "marc:marc_loc_2016/BooksAll.2016.part37.utf8:175961836:757",
+      "ia:completecostumed0000lewa",
+      "bwb:9780810877856",
+      "promise:bwb_daily_pallets_2021-09-14",
+      "marc:harvard_bibliographic_metadata/ab.bib.13.20150123.full.mrc:89599693:1403",
+      "marc:marc_columbia/Columbia-extract-20221130-019.mrc:100348255:1358"
+    ],
+    "title": "The complete costume dictionary",
+    "lccn": [
+      "2010051944"
+    ],
+    "notes": {
+      "type": "/type/text",
+      "value": "Includes bibliographical references."
+    },
+    "identifiers": {
+      "wikidata": [
+        "Q100951991"
+      ]
+    },
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "dewey_decimal_class": [
+      "391.003"
+    ],
+    "subjects": [
+      "Clothing and dress",
+      "Dictionaries"
+    ],
+    "publish_date": "2011",
+    "publish_country": "mdu",
+    "by_statement": "Elizabeth J. Lewandowski ; illustrations by Dan Lewandowski",
+    "works": [
+      {
+        "key": "/works/OL16212452W"
+      }
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "ocaid": "completecostumed0000lewa",
+    "local_id": [
+      "urn:bwbsku:O7-DLX-390"
+    ],
+    "oclc_numbers": [
+      "694238143"
+    ],
+    "latest_revision": 16,
+    "revision": 16,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2011-10-27T09:08:51.645091"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2022-12-22T16:06:21.602152"
+    }
+  },
+  "/authors/OL7026611A.json": {
+    "name": "Elizabeth J. Lewandowski",
+    "birth_date": "1960",
+    "remote_ids": {
+      "isni": "0000000108095233",
+      "viaf": "160552035",
+      "wikidata": "Q100921236",
+      "lc_naf": "n2010081165",
+      "opac_sbn": "UBOV348165"
+    },
+    "personal_name": "Elizabeth J. Lewandowski",
+    "type": {
+      "key": "/type/author"
+    },
+    "key": "/authors/OL7026611A",
+    "latest_revision": 3,
+    "revision": 3,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2011-10-27T09:08:51.645091"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-08-01T01:28:18.533887"
+    }
+  },
+  "/api/books.json?bibkeys=ISBN:9781107295582": {
+    "ISBN:9781107295582": {
+      "bib_key": "ISBN:9781107295582",
+      "info_url": "http://openlibrary.org/books/OL34556737M/Nations_and_Nationalism_Since_1780",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL34556737M/Nations_and_Nationalism_Since_1780"
+    }
+  },
+  "/books/OL34556737M.json": {
+    "type": {
+      "key": "/type/edition"
+    },
+    "authors": [
+      {
+        "key": "/authors/OL32997A"
+      }
+    ],
+    "isbn_13": [
+      "9781107295582"
+    ],
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "publish_date": "2014",
+    "publishers": [
+      "Cambridge University Press"
+    ],
+    "source_records": [
+      "bwb:9781107295582"
+    ],
+    "title": "Nations and Nationalism Since 1780",
+    "subtitle": "Programme, Myth, Reality",
+    "full_title": "Nations and Nationalism Since 1780 Programme, Myth, Reality",
+    "works": [
+      {
+        "key": "/works/OL495623W"
+      }
+    ],
+    "key": "/books/OL34556737M",
+    "latest_revision": 4,
+    "revision": 4,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2021-10-05T22:54:49.477160"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-04-06T19:10:25.465885"
+    }
+  },
+  "/authors/OL32997A.json": {
+    "name": "Eric Hobsbawm",
+    "death_date": "1 October 2012",
+    "personal_name": "E. J. Hobsbawm",
+    "type": {
+      "key": "/type/author"
+    },
+    "bio": "Eric Ernest Hobsbawm was a British academic historian and Marxist historiographer.",
+    "remote_ids": {
+      "goodreads": "289",
+      "storygraph": "fff323ec-15aa-4139-9fc5-73e0ba0bc8ec",
+      "isni": "0000000121200974",
+      "viaf": "9847789",
+      "wikidata": "Q34933",
+      "amazon": "B00O8UMYQQ",
+      "librarything": "hobsbawmej",
+      "bookbrainz": "706fd3f3-eb1b-4bf5-bd93-bf86bcbc04f5",
+      "gnd": "120342081",
+      "lc_naf": "n80014878",
+      "imdb": "nm1402399",
+      "opac_sbn": "CFIV010904"
+    },
+    "key": "/authors/OL32997A",
+    "photos": [
+      6836984
+    ],
+    "alternate_names": [
+      "Eric J. Hobsbawm",
+      "E. J. Hobsbawm",
+      "Eric Ernest Hobsbawm",
+      "E.J. Hobsbawm",
+      "ERIC HOBSBAWM",
+      "eric hobsbaWm",
+      "HOBSBAWM ERIC J.",
+      "Eric J Hobsbawm",
+      "Eric John Hobsbawm",
+      "ERIC J. HOBSBAWM",
+      "E. J. (Eric J. ) 1917-2012 Hobsbawm",
+      "HOBSBAWM",
+      "E. J Hobsbawm",
+      "E. J.",
+      "E.J. Hobsbawm Hobsbawm",
+      "e hobsbawm",
+      "E.J. HOBSBAWM",
+      "E.J Hobsbawm",
+      "E J Hobsbawm",
+      "E. J. HOBSBAWM",
+      "e. j. hobsbawm",
+      "e.j. hobsbawm",
+      "eric hobsbawm",
+      "E.j. Hobsbawm"
+    ],
+    "birth_date": "9 June 1917",
+    "source_records": [
+      "bwb:9780748121120",
+      "amazon:8535919708",
+      "amazon:9874479035",
+      "amazon:2213593647",
+      "amazon:9879317254",
+      "amazon:9944916773",
+      "amazon:9879317467",
+      "bwb:9781013737176",
+      "marc:marc_scms/20220805_ADAM_MARC_records.mrc:83191114:1517",
+      "amazon:987447906X",
+      "promise:bwb_daily_pallets_2022-03-17",
+      "promise:bwb_daily_pallets_2021-06-01",
+      "promise:bwb_daily_pallets_2022-09-12",
+      "promise:bwb_daily_pallets_2022-09-09",
+      "promise:bwb_daily_pallets_2022-05-23",
+      "promise:bwb_daily_pallets_2021-10-06",
+      "marc:marc_scms/20220805_ADAM_MARC_records.mrc:5075340:1459",
+      "promise:bwb_daily_pallets_2022-05-19:O8-BIL-152",
+      "amazon:8432313920",
+      "amazon:8408251600",
+      "promise:bwb_daily_pallets_2023-03-07:P8-AXH-454",
+      "marc:harvard_bibliographic_metadata/ab.bib.11.20150123.full.mrc:427828083:1084",
+      "promise:bwb_daily_pallets_2024-01-catchup:P8-ADC-826",
+      "ia:ageofrevolutione0000ejho_p6u4",
+      "ia:ageofrevolution10000ejho",
+      "ia:bandits0000eric",
+      "ia:bwb_KO-364-849"
+    ],
+    "latest_revision": 23,
+    "revision": 23,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-08-30T10:21:26.722772"
+    }
+  },
+  "/api/books.json?bibkeys=ISBN:9781107604629": {
+    "ISBN:9781107604629": {
+      "bib_key": "ISBN:9781107604629",
+      "info_url": "http://openlibrary.org/books/OL26110150M/Nations_and_nationalism_since_1780",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL26110150M/Nations_and_nationalism_since_1780",
+      "thumbnail_url": "https://covers.openlibrary.org/b/id/7744114-S.jpg"
+    }
+  },
+  "/books/OL26110150M.json": {
+    "identifiers": {
+      "wikidata": [
+        "Q107481700"
+      ]
+    },
+    "title": "Nations and nationalism since 1780",
+    "publish_date": "2012",
+    "publishers": [
+      "Cambridge University Press"
+    ],
+    "source_records": [
+      "bwb:9781107604629",
+      "marc:marc_loc_2016/BooksAll.2016.part41.utf8:5905471:980"
+    ],
+    "covers": [
+      7744114
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "isbn_13": [
+      "9781107604629"
+    ],
+    "lccn": [
+      "2013387445"
+    ],
+    "lc_classifications": [
+      "JC311 .H577 2012"
+    ],
+    "key": "/books/OL26110150M",
+    "works": [
+      {
+        "key": "/works/OL495623W"
+      }
+    ],
+    "latest_revision": 8,
+    "revision": 8,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2016-10-14T16:56:43.406035"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2022-12-01T18:02:09.972169"
+    }
+  },
+  "/api/books.json?bibkeys=ISBN:9781615832583": {},
+  "/api/books.json?bibkeys=ISBN:9781884989193": {
+    "ISBN:9781884989193": {
+      "bib_key": "ISBN:9781884989193",
+      "info_url": "http://openlibrary.org/books/OL12172003M/Communication_Satellites_(Aerospace_Press)",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL12172003M/Communication_Satellites_(Aerospace_Press)",
+      "thumbnail_url": "https://covers.openlibrary.org/b/id/3026729-S.jpg"
+    }
+  },
+  "/books/OL12172003M.json": {
+    "publishers": [
+      "Aerospace Press"
+    ],
+    "identifiers": {
+      "goodreads": [
+        "1222654"
+      ]
+    },
+    "weight": "4.4 pounds",
+    "covers": [
+      3026729
+    ],
+    "physical_format": "Hardcover",
+    "key": "/books/OL12172003M",
+    "authors": [
+      {
+        "key": "/authors/OL41873A"
+      },
+      {
+        "key": "/authors/OL1642304A"
+      },
+      {
+        "key": "/authors/OL3834594A"
+      }
+    ],
+    "subjects": [
+      "Satellite communication",
+      "Technology & Engineering",
+      "Technology & Industrial Arts",
+      "Science/Mathematics",
+      "Aeronautics & Astronautics",
+      "Telecommunications",
+      "Artificial satellites in telecommunication",
+      "History"
+    ],
+    "edition_name": "5 edition",
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "source_records": [
+      "amazon:1884989195",
+      "marc:marc_loc_updates/v38.i07.records.utf8:6438699:946",
+      "bwb:9781884989193",
+      "marc:marc_columbia/Columbia-extract-20221130-027.mrc:63931070:4079",
+      "promise:bwb_daily_pallets_2023-11-20:O9-BJC-075"
+    ],
+    "title": "Communication Satellites (Aerospace Press)",
+    "number_of_pages": 782,
+    "isbn_13": [
+      "9781884989193"
+    ],
+    "isbn_10": [
+      "1884989195"
+    ],
+    "publish_date": "November 30, 2006",
+    "works": [
+      {
+        "key": "/works/OL18605282W"
+      }
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "physical_dimensions": "11.3 x 8.7 x 1.8 inches",
+    "lc_classifications": [
+      "TK5104.M3555 2006",
+      "TK5104 .M3555 2007eb"
+    ],
+    "lccn": [
+      "2006026639"
+    ],
+    "oclc_numbers": [
+      "555969323"
+    ],
+    "local_id": [
+      "urn:bwbsku:O9-BJC-075"
+    ],
+    "latest_revision": 9,
+    "revision": 9,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-30T20:50:18.033121"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-11-22T01:09:39.630482"
+    }
+  },
+  "/authors/OL41873A.json": {
+    "name": "Donald H. Martin",
+    "personal_name": "Donald H. Martin",
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2008-09-12 09:53:56.145661"
+    },
+    "key": "/authors/OL41873A",
+    "type": {
+      "key": "/type/author"
+    },
+    "id": 104799,
+    "revision": 2
+  },
+  "/authors/OL1642304A.json": {
+    "name": "Paul R. Anderson",
+    "personal_name": "Paul R. Anderson",
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2008-08-30 23:54:52.291925"
+    },
+    "key": "/authors/OL1642304A",
+    "type": {
+      "key": "/type/author"
+    },
+    "id": 5709934,
+    "revision": 2
+  },
+  "/authors/OL3834594A.json": {
+    "name": "Lucy Bartamian",
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2008-04-30 20:50:18.033121"
+    },
+    "key": "/authors/OL3834594A",
+    "type": {
+      "key": "/type/author"
+    },
+    "id": 16032766,
+    "revision": 1
+  },
+  "/api/books.json?bibkeys=ISBN:9781908040671": {
+    "ISBN:9781908040671": {
+      "bib_key": "ISBN:9781908040671",
+      "info_url": "http://openlibrary.org/books/OL61977907M/raising_the_next_generation_of_steve_jobs_and_bill_gates",
+      "preview": "noview",
+      "preview_url": "http://openlibrary.org/books/OL61977907M/raising_the_next_generation_of_steve_jobs_and_bill_gates"
+    }
+  }
+}

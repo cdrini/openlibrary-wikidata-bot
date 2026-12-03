@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest==8.4.2
+pytest-socket==0.7.0
+responses==0.26.3

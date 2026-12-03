@@ -5,3 +5,7 @@
 venv/
 
 logs
+
+__pycache__/
+# pywikibot cookie jar, written by tests/record_fixtures.py
+pywikibot.lwp

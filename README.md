@@ -24,3 +24,19 @@ docker run \
 5. Run the pipeline!
 
 NOTE: This will currently run the only job this bot does. Once there are more jobs, this flow will change (somehow).
+
+## Tests
+
+```sh
+pip install -r requirements-test.txt
+pytest
+```
+
+Tests can't reach the network (`--disable-socket`). Each job has its own directory under
+`tests/jobs/<job_name>/` holding its tests, the fakes and fixtures they use (`conftest.py`), and
+real Wikidata/Open Library responses recorded in `fixtures/`. Fixtures shared by every job live
+in `tests/conftest.py`. To re-record a job's fixtures (sequential, rate-limited requests):
+
+```sh
+PYWIKIBOT_NO_USER_CONFIG=1 python tests/jobs/<job_name>/record_fixtures.py
+```
