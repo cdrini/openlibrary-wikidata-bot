@@ -1,15 +1,15 @@
-name: Validate Jenkinsfile
+name: Validate Jenkinsfiles
 
 on:
   pull_request:
     paths:
-      - Jenkinsfile
+      - '**/Jenkinsfile'
       - .github/jenkins/**
       - .github/workflows/jenkinsfile.yml
   push:
     branches: [master]
     paths:
-      - Jenkinsfile
+      - '**/Jenkinsfile'
       - .github/jenkins/**
       - .github/workflows/jenkinsfile.yml
 
@@ -33,9 +33,14 @@ jobs:
           exit 1
       # Checks structure, sections, conditions and step arguments; misspelled
       # step names inside steps {} still only fail at run time.
-      - name: Validate Jenkinsfile
+      - name: Validate Jenkinsfiles
         run: |
-          result=$(curl -s -X POST -F "jenkinsfile=<Jenkinsfile" \
-            http://127.0.0.1:8080/pipeline-model-converter/validate)
-          echo "$result"
-          echo "$result" | grep -q "Jenkinsfile successfully validated."
+          status=0
+          for jenkinsfile in $(git ls-files '*Jenkinsfile'); do
+            echo "== $jenkinsfile"
+            result=$(curl -s -X POST -F "jenkinsfile=<$jenkinsfile" \
+              http://127.0.0.1:8080/pipeline-model-converter/validate)
+            echo "$result"
+            echo "$result" | grep -q "Jenkinsfile successfully validated." || status=1
+          done
+          exit $status

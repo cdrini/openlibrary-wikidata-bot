@@ -1,5 +1,5 @@
 """
-Tests for jobs/sync_edition_olids_by_isbns.py, replaying real Wikidata query
+Tests for the sync_edition_olids_by_isbns job, replaying real Wikidata query
 rows and Open Library responses (see record_fixtures.py for what each Wikidata
 item exercises, and conftest.py for the fakes).
 """

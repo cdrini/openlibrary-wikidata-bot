@@ -17,13 +17,11 @@ docker run \
 ```
 
 2. Follow the steps here to finish setting up Jenkins: https://jenkins.io/doc/book/installing/#setup-wizard
-3. Follow these steps to create a new Pipeline Project using git: https://jenkins.io/doc/book/pipeline/getting-started/#defining-a-pipeline-in-scm
+3. Each job under `openlibrary-wikidata-bot/jobs/<job_name>/` has its own `Jenkinsfile`. For each job to run, create a Pipeline Project from git following these steps, setting its Script Path to `openlibrary-wikidata-bot/jobs/<job_name>/Jenkinsfile`: https://jenkins.io/doc/book/pipeline/getting-started/#defining-a-pipeline-in-scm
 4. In Jenkins, go to `/credentials/store/system/` on Jenkins, and create new credentials:
-- `openlibrary-bot-credentials` (how `OpenLibraryBot` should log in to Wikidata)
+- `openlibrary-bot-credentials` (how `OpenLibraryBot` should log in to Wikidata; only `sync_edition_olids_by_isbns` edits Wikidata)
 - `wikidata-bot-credentials` (how `WikidataBot` should log in to Open Library)
-5. Run the pipeline!
-
-NOTE: This will currently run the only job this bot does. Once there are more jobs, this flow will change (somehow).
+5. Run the pipelines!
 
 ## Tests
 
