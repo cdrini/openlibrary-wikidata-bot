@@ -1,0 +1,489 @@
+{
+  "/works/OL102487W.json": {
+    "description": {
+      "type": "/type/text",
+      "value": "This annotated version of Ginsberg's classic is the poet's own re-creation of the revolutionary work's composition process, along with anecdotes and an intimate look at the poet's writing techniques."
+    },
+    "title": "Howl",
+    "covers": [
+      5412831,
+      4940800
+    ],
+    "subjects": [
+      "Friends and associates",
+      "Technique",
+      "Poetry",
+      "Facsimiles",
+      "Manuscripts",
+      "Beat generation",
+      "American poetry",
+      "Beats (Persons)",
+      "Poetry (poetic works by one author)",
+      "Graphic novels",
+      "Adaptations",
+      "Comic books, strips",
+      "Friendship",
+      "Howl (Ginsberg, Allen)",
+      "Motion pictures, united states",
+      "Gay men",
+      "History"
+    ],
+    "subject_people": [
+      "Allen Ginsberg (1926-1997)"
+    ],
+    "key": "/works/OL102487W",
+    "authors": [
+      {
+        "type": {
+          "key": "/type/author_role"
+        },
+        "author": {
+          "key": "/authors/OL29479A"
+        }
+      }
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "latest_revision": 19,
+    "revision": 19,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-17T18:36:50.013545"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-05-28T17:42:55.695346"
+    }
+  },
+  "/works/OL10834W.json": {
+    "title": "Das Parfum",
+    "covers": [
+      10910286,
+      94382,
+      3370517,
+      999008
+    ],
+    "key": "/works/OL10834W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL276700A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subjects": [
+      "Historical fiction",
+      "psychological thriller",
+      "dark fantasy",
+      "coming-of-age",
+      "murder mystery",
+      "obsession",
+      "perfume",
+      "scent",
+      "olfactory",
+      "senses",
+      "18th century France",
+      "Fiction, suspense",
+      "France, fiction",
+      "Fiction, historical, general",
+      "Perfumes",
+      "Odors",
+      "Murderers",
+      "Fiction",
+      "Parfum (Motion picture)",
+      "Identity",
+      "Loneliness",
+      "Love"
+    ],
+    "description": "INTERNATIONAL BESTSELLER • Set in eighteenth-century France, the classic novel that provokes a terrifying examination of what happens when one man’s indulgence in his greatest passion—his sense of smell—leads to murder.\r\n\r\nIn the slums of eighteenth-century France, the infant Jean-Baptiste Grenouille is born with one sublime gift—an absolute sense of smell. As a boy, he lives to decipher the odors of Paris, and apprentices himself to a prominent perfumer who teaches him the ancient art of mixing precious oils and herbs. But Grenouille’s genius is such that he is not satisfied to stop there, and he becomes obsessed with capturing the smells of objects such as brass doorknobs and fresh-cut wood. Then one day he catches a hint of a scent that will drive him on an ever-more-terrifying quest to create the “ultimate perfume”—the scent of a beautiful young virgin. Told with dazzling narrative brilliance, Perfume is a hauntingly powerful tale of murder and sensual depravity.",
+    "subtitle": "Die Geschichte eines Mörders",
+    "identifiers": {
+      "wikidata": [
+        "Q459303"
+      ]
+    },
+    "genres": [
+      "/tags/OL170T",
+      "/tags/OL180T"
+    ],
+    "literary_forms": [
+      {
+        "key": "/tags/OL183T"
+      }
+    ],
+    "latest_revision": 24,
+    "revision": 24,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-05T19:38:46.409345"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-11-24T04:15:09.878314"
+    }
+  },
+  "/works/OL12284422W.json": {
+    "location": "/works/OL46466W",
+    "key": "/works/OL12284422W",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "latest_revision": 7,
+    "revision": 7,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-12-11T06:32:26.263878"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2024-09-06T14:39:24.231248"
+    }
+  },
+  "/works/OL1882190W.json": {
+    "first_publish_date": "1998",
+    "title": "The children star",
+    "covers": [
+      182975,
+      4996995
+    ],
+    "lc_classifications": [
+      "PS3569.L65 C48 1998"
+    ],
+    "key": "/works/OL1882190W",
+    "authors": [
+      {
+        "type": {
+          "key": "/type/author_role"
+        },
+        "author": {
+          "key": "/authors/OL225278A"
+        }
+      }
+    ],
+    "dewey_number": [
+      "813/.54"
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subjects": [
+      "Fiction, science fiction, general",
+      "New York Times reviewed",
+      "collection:otherwise_tiptree_award=honor"
+    ],
+    "links": [
+      {
+        "url": "http://www.nytimes.com/1998/10/04/books/science-fiction.html",
+        "title": "New York Times review",
+        "type": {
+          "key": "/type/link"
+        }
+      }
+    ],
+    "genres": [
+      "/tags/OL179T"
+    ],
+    "latest_revision": 9,
+    "revision": 9,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-12-09T22:30:36.045733"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-08-29T01:57:00.525938"
+    }
+  },
+  "/works/OL1882193W.json": {
+    "location": "/works/OL1882190W",
+    "key": "/works/OL1882193W",
+    "type": {
+      "key": "/type/redirect"
+    },
+    "latest_revision": 9,
+    "revision": 9,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-12-09T22:30:36.045733"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-10-25T17:58:25.374191"
+    }
+  },
+  "/works/OL2347897W.json": {
+    "title": "The Anarchist Cookbook",
+    "key": "/works/OL2347897W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL317784A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      },
+      {
+        "author": {
+          "key": "/authors/OL1399044A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      },
+      {
+        "author": {
+          "key": "/authors/OL4876553A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "dewey_number": [
+      "335.83"
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "covers": [
+      740051,
+      10190145,
+      -1
+    ],
+    "subject_places": [
+      "United States"
+    ],
+    "subjects": [
+      "Anarchism",
+      "Cookery (Hashish)",
+      "Drug abuse",
+      "Explosives",
+      "Firearms",
+      "Cooking (Hashish)",
+      "Drug addiction",
+      "Substance-Related Disorders",
+      "Explosive Agents",
+      "Anarchisme",
+      "Toxicomanie",
+      "Explosifs",
+      "Armes à feu",
+      "Explosive",
+      "Small arms",
+      "Explosieven (chemie)",
+      "Drugs"
+    ],
+    "identifiers": {
+      "librarything": [
+        "5928"
+      ],
+      "wikidata": [
+        "Q126687634"
+      ]
+    },
+    "description": {
+      "type": "/type/text",
+      "value": "The Anarchist Cookbook will shock, it will disturb, it will provoke. It places in historical perspective an era when \"Turn on, Burn down, Blow up\" are revolutionary slogans of the day. Says the author\" \"This book... is not written for the members of fringe political groups, such as the Weatherman, or The Minutemen. Those radical groups don't need this book. They already know everything that's in here. If the real people of America, the silent majority, are going to survive, they must educate themselves. That is the purpose of this book.\" In what the author considers a survival guide, there is explicit information on the uses and effects of drugs, ranging from pot to heroin to peanuts. There i detailed advice concerning electronics, sabotage, and surveillance, with data on everything from bugs to scramblers. There is a comprehensive chapter on natural, non-lethal, and lethal weapons, running the gamut from cattle prods to sub-machine guns to bows and arrows. The section on explosives and booby traps ranges from TNT to whistle traps. One hundred and eleven drawings supplement the recipes. \"This book is for anarchists,\" says William Powell, \"Those who feel able to discipline themselves on all the subjects from drugs, to weapons, to explosives) that are currently illegal in this country.\" Techniques, disciplines, precautions, and warnings pervade what may be the most disquieting \"how-to\" book of contemporary times."
+    },
+    "latest_revision": 10,
+    "revision": 10,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-12-09T23:29:34.386506"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-06-16T21:21:21.501283"
+    }
+  },
+  "/works/OL23867W.json": {
+    "description": "***A cunning cat wins for his master a castle, a fortune, and the hand of a princess.***\r\n\r\n**Charles Perrault first published his collection of classic French folk tales 300 years ago, including \"Cinderella,\" \"Sleeping Beauty,\" and this entertaining story about a most clever feline.**\r\n\r\n***In Puss and Boots, a poor miller dies and leaves his youngest son nothing but a cat.*** The son is none too happy about it, either; \" ...once I've eaten my cat and made a muff out of the fur, I'm sure to starve,\" he says. But what a legacy the bequeathed cat turns out to be! The cat in tall boots creates a new identity for the youngest son--the Marquis of Carabas, complete with fine clothes, fields of wheat, a castle stolen from an ogre, and in the end, the respect of the king and the hand of the king's daughter. ***The story itself is gracefully and humorously told, and the text, set in large gray type, adds an old-fashioned air to the tale.***\r\n\r\nABOUT AUTHOR: Charles Perrault was a French author and member of the Académie Française. He laid the foundations for a new literary genre, the fairy tale, with his works derived from earlier folk tales, published in his Histoires ou contes du temps passé.***--Wikipedia***\r\n\r\n***Born: Jan 12, 1628, Paris, France Died:  May 16, 1703, Paris, France***",
+    "links": [
+      {
+        "title": "biblio.com",
+        "url": "https://www.biblio.com/book/puss-boots-perrault-charles/d/881136851",
+        "type": {
+          "key": "/type/link"
+        }
+      }
+    ],
+    "title": "Le chat botté",
+    "covers": [
+      4435421
+    ],
+    "first_sentence": {
+      "type": "/type/text",
+      "value": "A miller had three sons, and when he died he left them nothing but his mill, his donkey, and his cat."
+    },
+    "subject_places": [
+      "France"
+    ],
+    "first_publish_date": "1865",
+    "key": "/works/OL23867W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL25930A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "excerpts": [
+      {
+        "excerpt": "A miller had three sons, and when he died he left them nothing but his mill, his donkey, and his cat."
+      }
+    ],
+    "subjects": [
+      "Children",
+      "Juvenile",
+      "Fiction",
+      "Literature",
+      "Pictures",
+      "Book",
+      "Books",
+      "Fables",
+      "Fairy tales",
+      "Fantasy",
+      "Folklore",
+      "Cat",
+      "Boots",
+      "Cunning",
+      "Intellect",
+      "Deception",
+      "Trickster",
+      "Ghouls",
+      "Ogres",
+      "Millers",
+      "Human-animal Relationships",
+      "Young men",
+      "Princesses",
+      "Fortune",
+      "Kings",
+      "Rulers",
+      "Castles",
+      "Caldecott Medal",
+      "France",
+      "Children's fiction",
+      "Fairies, fiction",
+      "France, fiction",
+      "Cats",
+      "Juvenile fiction",
+      "Tricksters",
+      "Kings and rulers",
+      "Ghouls and ogres",
+      "Juvenile literature",
+      "Cats, fiction",
+      "Readers (Primary)",
+      "Folklore, france",
+      "Folklore, juvenile literature",
+      "collectionID:caldecotthonor90",
+      "Pictorial works",
+      "Contes de fées",
+      "Ouvrages pour la jeunesse",
+      "award:Caldecott_award",
+      "Fairs",
+      "Fiction, general",
+      "Lemuel Gulliver (Fictitious character)",
+      "Imaginary Voyages",
+      "Travelers",
+      "Adaptations"
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subject_times": [
+      "17th Century"
+    ],
+    "genres": [
+      "/tags/OL174T",
+      "/tags/OL169T"
+    ],
+    "latest_revision": 31,
+    "revision": 31,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-08T22:45:44.848463"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-08-18T07:14:05.762914"
+    }
+  },
+  "/works/OL46466W.json": {
+    "covers": [
+      3969425
+    ],
+    "key": "/works/OL46466W",
+    "authors": [
+      {
+        "type": {
+          "key": "/type/author_role"
+        },
+        "author": {
+          "key": "/authors/OL2710807A"
+        }
+      },
+      {
+        "type": {
+          "key": "/type/author_role"
+        },
+        "author": {
+          "key": "/authors/OL12193168A"
+        }
+      }
+    ],
+    "title": "Den of thieves",
+    "subject_places": [
+      "United States",
+      "États-Unis"
+    ],
+    "subjects": [
+      "Investment banking",
+      "Corrupt practices",
+      "Insider trading in securities",
+      "Criminology",
+      "Opérations d'initié",
+      "Pratiques déloyales",
+      "Misbruik van voorwetenschap",
+      "Effectenhandel",
+      "Opérations d'initié (Valeurs mobilières)",
+      "Insiders",
+      "Banques d'affaires",
+      "Marché financier",
+      "Investments",
+      "Börsenspekulation",
+      "Insidergeschäft",
+      "Insider trading",
+      "Wirtschaftskriminalität",
+      "Large type books",
+      "Banks and banking, corrupt practices"
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "first_publish_date": "1992",
+    "description": {
+      "type": "/type/text",
+      "value": "How four men--Michael Milken, Ivan Boesky, Martin Siegel, Dennis Levine--\"nearly destroyed Wall Street ... how they made billions and how they got caught.\""
+    },
+    "latest_revision": 12,
+    "revision": 12,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-15T11:34:21.437031"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-05-16T17:52:29.195321"
+    }
+  }
+}
