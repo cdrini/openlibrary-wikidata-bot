@@ -138,7 +138,6 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
 
     # Read in the wikidata DB dump
     with open(sql_path, mode="r", encoding="utf-8") as file:
-        next(file)  # skip the header line
         reader = csv.reader(file, delimiter="\t")  # Read as TSV
         for row in reader:
             assert len(row) == 3

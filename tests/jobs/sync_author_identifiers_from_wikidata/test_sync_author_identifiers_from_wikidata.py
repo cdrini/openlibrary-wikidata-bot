@@ -298,13 +298,12 @@ def test_dry_run_saves_nothing_but_still_reports(job, run_job, ol_server, proble
     assert "new remote_ids for OL10649806A: {'wikidata': 'Q30174484', 'viaf': '53649752'}" in caplog.text
 
 
-def test_first_dump_row_is_skipped(job, run_job, ol_server):
-    # CURRENT BEHAVIOUR: the job skips line one as a header, but the dump the
-    # Jenkinsfile pipes in has none (the 2026-11-30 dump starts with the
-    # Q327526 row), so the first real row is never synced.
-    run_job('Q30174484', 'Q6139777', header=False)
+def test_first_dump_row_is_synced(job, run_job, ol_server):
+    # The dump the Jenkinsfile pipes in has no header line (the 2026-11-30 dump
+    # starts with the Q327526 row).
+    run_job('Q30174484', 'Q6139777')
 
-    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A', 'OL11968931A']
 
 
 def test_missing_ol_author_aborts_the_run(job, run_job, ol_server, dump_rows):
