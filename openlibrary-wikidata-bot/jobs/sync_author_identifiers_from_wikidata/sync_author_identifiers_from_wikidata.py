@@ -117,8 +117,9 @@ def merge_remote_ids(author, incoming_ids, wd_id) -> tuple[dict[str, str], int]:
     return output, conflicts
 
 
-def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
+def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True, limit: int | None = None) -> None:
     ol = OpenLibrary()
+    authors_modified = 0
 
     # olclient raises HTTPError on a 4xx (e.g. a stale or mistyped OLID), or on a 5xx once its retries run out.
     def fetch_author(olid, wd_id):
@@ -260,6 +261,10 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
                     "[sync_author_identifiers_with_wikidata] add wikidata remote identifiers"
                 )
             logger.info(f"new remote_ids for {author.olid}: {remote_ids}")
+            authors_modified += 1
+            if limit and authors_modified >= limit:
+                logger.info("Hit limit of %s; Stopping.", limit)
+                break
 
 
 if __name__ == "__main__":
@@ -267,6 +272,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--dry-run", action="store_true", help="Don't actually perform edits"
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Limit the number of authors edited on Open Library",
     )
     parser.add_argument(
         "--sql-path",
@@ -277,7 +288,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     try:
-        consolidate_remote_author_ids(sql_path=args.sql_path, dry_run=args.dry_run)
+        consolidate_remote_author_ids(
+            sql_path=args.sql_path, dry_run=args.dry_run, limit=args.limit
+        )
     except Exception as e:
         logger.exception("")
         raise e
