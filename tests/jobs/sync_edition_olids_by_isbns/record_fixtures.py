@@ -4,7 +4,7 @@ Re-record the real Wikidata/Open Library responses the tests replay.
 Fetches sequentially with a pause between requests, so it's kind to both
 services. Run from the repo root:
 
-    PYWIKIBOT_NO_USER_CONFIG=1 python tests/record_fixtures.py
+    PYWIKIBOT_NO_USER_CONFIG=1 python tests/jobs/sync_edition_olids_by_isbns/record_fixtures.py
 """
 import json
 import time

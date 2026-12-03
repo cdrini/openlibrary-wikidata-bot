@@ -1,70 +1,13 @@
 """
 Tests for jobs/sync_edition_olids_by_isbns.py, replaying real Wikidata query
 rows and Open Library responses (see record_fixtures.py for what each Wikidata
-item exercises).
+item exercises, and conftest.py for the fakes).
 """
 import logging
-from unittest import mock
 
 import pytest
 
-from conftest import import_job, load_fixture
-
 READ_ONLY_OL_FIELDS = {'revision', 'latest_revision', 'created', 'last_modified'}
-
-
-@pytest.fixture(scope='session')
-def job(tmp_path_factory):
-    return import_job(tmp_path_factory, 'sync_edition_olids_by_isbns')
-
-
-class FakeWikidata:
-    """Serves recorded SPARQL rows and records claims added to items."""
-
-    def __init__(self):
-        self.all_rows = load_fixture('wikidata_sparql_rows.json')
-        self.rows = self.all_rows
-        self.added_claims = []
-
-    def only(self, *qids):
-        """Make the query return just the recorded rows for these items."""
-        self.rows = [r for r in self.all_rows if r['item'].split('/')[-1] in qids]
-
-    def claims_by_item(self):
-        """Return {qid: [(property, target), ...]} for every claim added."""
-        result = {}
-        for qid, claim in self.added_claims:
-            result.setdefault(qid, []).append((claim.getID(), claim.getTarget()))
-        return result
-
-
-@pytest.fixture
-def wikidata(job, monkeypatch):
-    """
-    Point the job's pywikibot usage at a FakeWikidata. Claims are still real
-    pywikibot.Claim objects, built against a repo that knows P648's type.
-    """
-    fake = FakeWikidata()
-    repo = mock.Mock(name='wikidata_repo')
-    repo.getPropertyType.return_value = 'external-id'
-    site = mock.Mock(name='wikidata_site')
-    site.data_repository.return_value = repo
-
-    class FakeItemPage:
-        def __init__(self, repo, qid):
-            self.qid = qid
-
-        def addClaim(self, claim, bot=False):
-            assert bot, 'claims must be flagged as bot edits'
-            fake.added_claims.append((self.qid, claim))
-
-    sparql = mock.Mock(name='SparqlQuery')
-    sparql.return_value.select.side_effect = lambda query: fake.rows
-
-    monkeypatch.setattr(job.pywikibot, 'Site', lambda *args: site)
-    monkeypatch.setattr(job.pywikibot, 'ItemPage', FakeItemPage)
-    monkeypatch.setattr(job, 'SparqlQuery', sparql)
-    return fake
 
 
 def puts_by_olid(puts):
@@ -100,12 +43,12 @@ def test_links_edition_in_both_directions(job, ol_server, wikidata):
     assert wikidata.claims_by_item() == {'Q136774225': [('P648', 'OL46085074M')]}
 
 
-def test_saved_edition_keeps_its_existing_data(job, ol_server, wikidata):
+def test_saved_edition_keeps_its_existing_data(job, ol_server, ol_responses, wikidata):
     # OL12172003M has three authors, a work, and a goodreads identifier.
     wikidata.only('Q107426614')
     job.sync_edition_olids_by_isbns()
 
-    original = load_fixture('openlibrary_responses.json')['/books/OL12172003M.json']
+    original = ol_responses['/books/OL12172003M.json']
     saved = puts_by_olid(ol_server)['OL12172003M']
     assert saved['identifiers'] == {'goodreads': ['1222654'], 'wikidata': ['Q107426614']}
     for field, value in original.items():

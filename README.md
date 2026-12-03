@@ -32,9 +32,11 @@ pip install -r requirements-test.txt
 pytest
 ```
 
-Tests can't reach the network (`--disable-socket`); they replay real Wikidata/Open Library
-responses recorded in `tests/fixtures/`. To re-record them (sequential, rate-limited requests):
+Tests can't reach the network (`--disable-socket`). Each job has its own directory under
+`tests/jobs/<job_name>/` holding its tests, the fakes and fixtures they use (`conftest.py`), and
+real Wikidata/Open Library responses recorded in `fixtures/`. Fixtures shared by every job live
+in `tests/conftest.py`. To re-record a job's fixtures (sequential, rate-limited requests):
 
 ```sh
-PYWIKIBOT_NO_USER_CONFIG=1 python tests/record_fixtures.py
+PYWIKIBOT_NO_USER_CONFIG=1 python tests/jobs/<job_name>/record_fixtures.py
 ```
