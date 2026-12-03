@@ -1,2 +1,2 @@
-openlibrary-client @ git+https://github.com/internetarchive/openlibrary-client.git@ec1030fa173e32182830d6d8620d5136c1809d9f
+openlibrary-client @ https://github.com/internetarchive/openlibrary-client/archive/ec1030fa173e32182830d6d8620d5136c1809d9f.tar.gz
 pywikibot==11.10.0
