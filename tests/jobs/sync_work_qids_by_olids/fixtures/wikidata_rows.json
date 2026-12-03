@@ -1,0 +1,82 @@
+[
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q101084630"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL23867W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1031337"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL1882190W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1031337"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL1882193W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q11834"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL23867W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q1545259"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL102487W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q459303"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL10834W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q486292"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL2347897W"
+    }
+  },
+  {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5256514"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL12284422W"
+    }
+  }
+]

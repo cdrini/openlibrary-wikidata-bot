@@ -1,0 +1,67 @@
+// Runs a shell script with the HTTPS_PROXY_CREDENTIALS_ID login, if any, added to
+// HTTPS_PROXY. Tracing is off while it's added: Jenkins masks the raw password in
+// the log, but not its URL-encoded form. Python's HTTP clients prefer a lowercase
+// https_proxy, so that's set too, in case the agent defines one.
+def shWithProxyCredentials(String script) {
+  if (!params.HTTPS_PROXY_CREDENTIALS_ID) {
+    sh script
+    return
+  }
+  withCredentials([usernamePassword(credentialsId: params.HTTPS_PROXY_CREDENTIALS_ID, usernameVariable: 'HTTPS_PROXY_USERNAME', passwordVariable: 'HTTPS_PROXY_PASSWORD')]) {
+    sh '''
+      set +x
+      HTTPS_PROXY="$(python3 add-proxy-credentials.py)"
+      export HTTPS_PROXY https_proxy="$HTTPS_PROXY"
+      unset HTTPS_PROXY_USERNAME HTTPS_PROXY_PASSWORD
+      set -x
+    ''' + script
+  }
+}
+
+pipeline {
+  // Each default is the value the previous build used, so set values stick between runs
+  parameters {
+      string(name: 'PIP_INDEX_URL', defaultValue: params.PIP_INDEX_URL ?: '')
+      string(name: 'APT_MIRROR', defaultValue: params.APT_MIRROR ?: '', description: 'An apt mirror url, if needed')
+      string(name: 'HTTPS_PROXY', defaultValue: params.HTTPS_PROXY ?: '', description: 'An HTTPS proxy URL, if needed')
+      string(name: 'HTTPS_PROXY_CREDENTIALS_ID', defaultValue: params.HTTPS_PROXY_CREDENTIALS_ID ?: '', description: 'ID of a username/password credential to log in to HTTPS_PROXY with while the job runs, if needed')
+      string(name: 'NO_PROXY', defaultValue: params.NO_PROXY ?: '', description: 'A comma-separated list of hosts to not proxy')
+      string(name: 'LIMIT', defaultValue: params.LIMIT ?: '', description: 'Max works to edit; empty for no limit')
+  }
+  agent {
+    dockerfile {
+      filename 'Dockerfile'
+      additionalBuildArgs """\
+        --build-arg PIP_INDEX_URL='${params.PIP_INDEX_URL}' \
+        --build-arg APT_MIRROR='${params.APT_MIRROR}' \
+        --build-arg HTTPS_PROXY='${params.HTTPS_PROXY}' \
+        --build-arg NO_PROXY='${params.NO_PROXY}' \
+      """
+    }
+  }
+  environment {
+    HTTPS_PROXY = "${params.HTTPS_PROXY}"
+    NO_PROXY = "${params.NO_PROXY}"
+  }
+  stages {
+    stage('Setup') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'wikidata-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+          sh 'python3 configure-openlibrary-client.py'
+        }
+      }
+    }
+    stage('Run Job') {
+      steps {
+        // Build parameters are also env vars; reading the limit in the shell keeps it out of Groovy interpolation
+        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_work_qids_by_olids/sync_work_qids_by_olids.py ${LIMIT:+--limit="$LIMIT"}'
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'logs/jobs/sync_work_qids_by_olids/*', allowEmptyArchive: true
+      deleteDir() // Delete the workspace
+    }
+  }
+}
