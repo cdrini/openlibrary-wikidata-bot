@@ -7,13 +7,18 @@ import importlib.util
 import json
 import os
 import re
+import tempfile
 from pathlib import Path
 
 import pytest
 import responses
 
-# Must be set before pywikibot is first imported.
+# Must be set before pywikibot is first imported, so it never reads or
+# writes the user's real ~/.pywikibot. pywikibot only accepts a PYWIKIBOT_DIR
+# containing a user-config.py; with PYWIKIBOT_NO_USER_CONFIG it's never loaded.
 os.environ['PYWIKIBOT_NO_USER_CONFIG'] = '1'
+os.environ['PYWIKIBOT_DIR'] = tempfile.mkdtemp(prefix='pywikibot-')
+Path(os.environ['PYWIKIBOT_DIR'], 'user-config.py').touch()
 
 JOBS_DIR = Path(__file__).parent.parent / 'openlibrary-wikidata-bot' / 'jobs'
 OL_BASE_URL = 'https://openlibrary.org'

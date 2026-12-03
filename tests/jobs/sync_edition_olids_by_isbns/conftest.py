@@ -37,7 +37,7 @@ def wikidata(job, load_fixture, monkeypatch):
     """
     fake = FakeWikidata(load_fixture('wikidata_sparql_rows.json'))
     repo = mock.Mock(name='wikidata_repo')
-    repo.getPropertyType.return_value = 'external-id'
+    repo.get_property_type.return_value = 'external-id'
     site = mock.Mock(name='wikidata_site')
     site.data_repository.return_value = repo
 

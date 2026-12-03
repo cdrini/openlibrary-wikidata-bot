@@ -1,7 +1,6 @@
 pipeline {
   parameters {
       string(name: 'PIP_INDEX_URL', defaultValue: '')
-      string(name: 'APT_MIRROR', defaultValue: '', description: 'An apt mirror url, if needed')
       string(name: 'HTTPS_PROXY', defaultValue: '', description: 'An HTTPS proxy URL, if needed')
       string(name: 'NO_PROXY', defaultValue: '', description: 'A comma-separated list of hosts to not proxy')
       booleanParam(name: 'RUN_SYNC_EDITION_OLIDS_BY_ISBNS', defaultValue: true, description: 'Run sync_edition_olids_by_isbns job')
@@ -12,7 +11,6 @@ pipeline {
       filename 'Dockerfile'
       additionalBuildArgs """\
         --build-arg PIP_INDEX_URL='${params.PIP_INDEX_URL}' \
-        --build-arg APT_MIRROR='${params.APT_MIRROR}' \
         --build-arg HTTPS_PROXY='${params.HTTPS_PROXY}' \
         --build-arg NO_PROXY='${params.NO_PROXY}' \
       """
@@ -27,12 +25,19 @@ pipeline {
     stage('Setup') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'openlibrary-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          sh "mkdir $PYWIKIBOT_DIR"
-          sh "python3 /app/src/pywikibot/pwb.py generate_user_files -family:wikidata -lang:wikidata -user:$USERNAME -dir:$PYWIKIBOT_DIR"
-          sh 'expect login-pywikibot.tcl'
+          // Single-quoted so the shell, not Groovy, expands the credentials
+          sh '''
+            mkdir "$PYWIKIBOT_DIR"
+            pwb generate_user_files -family:wikidata -lang:wikidata -user:"$USERNAME" -dir:"$PYWIKIBOT_DIR"
+            echo 'password_file = "user-password.cfg"' >> "$PYWIKIBOT_DIR/user-config.py"
+            # pywikibot reads the password from here when logging in; keep it private
+            (umask 077 && python3 -c 'import os; print(repr((os.environ["USERNAME"], os.environ["PASSWORD"])))' > "$PYWIKIBOT_DIR/user-password.cfg")
+            # Fail early on bad credentials rather than at the job's first edit
+            pwb login
+          '''
         }
         withCredentials([usernamePassword(credentialsId: 'wikidata-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          sh 'expect login-openlibrary-client.tcl'
+          sh 'python3 configure-openlibrary-client.py'
         }
       }
     }
@@ -49,8 +54,10 @@ pipeline {
         expression { params.RUN_SYNC_AUTHOR_IDENTIFIERS_FROM_WIKIDATA }
       }
       steps {
+        // Streams and decompresses the dump; fails on HTTP errors and honours HTTPS_PROXY
         sh '''
-          curl -sL "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" | zcat > ol_dump_wikidata.tsv
+          python3 -c 'import gzip, shutil, sys, urllib.request; shutil.copyfileobj(gzip.open(urllib.request.urlopen(sys.argv[1])), sys.stdout.buffer)' \
+            "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" > ol_dump_wikidata.tsv
         '''
         sh 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv"'
       }
