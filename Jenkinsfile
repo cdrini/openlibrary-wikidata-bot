@@ -5,6 +5,7 @@ pipeline {
       string(name: 'HTTPS_PROXY', defaultValue: '', description: 'An HTTPS proxy URL, if needed')
       string(name: 'NO_PROXY', defaultValue: '', description: 'A comma-separated list of hosts to not proxy')
       booleanParam(name: 'RUN_SYNC_EDITION_OLIDS_BY_ISBNS', defaultValue: true, description: 'Run sync_edition_olids_by_isbns job')
+      string(name: 'SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT', defaultValue: '', description: 'Max edits per site for sync_edition_olids_by_isbns; empty for no limit')
       booleanParam(name: 'RUN_SYNC_AUTHOR_IDENTIFIERS_FROM_WIKIDATA', defaultValue: true, description: 'Run sync_author_identifiers_from_wikidata job')
   }
   agent {
@@ -48,7 +49,8 @@ pipeline {
         expression { params.RUN_SYNC_EDITION_OLIDS_BY_ISBNS }
       }
       steps {
-        sh 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns.py'
+        // Build parameters are also env vars; reading the limit in the shell keeps it out of Groovy interpolation
+        sh 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns.py ${SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT:+--limit="$SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT"}'
       }
     }
     stage('sync_author_identifiers_from_wikidata') {
