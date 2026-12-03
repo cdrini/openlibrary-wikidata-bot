@@ -13,5 +13,5 @@ echo "Installing requirements..."
 pip install -r requirements.txt || exit 1
 
 echo "Configuring pywikibot"
-python ./venv/src/pywikibot/generate_user_files.py || exit 1
-python ./venv/src/pywikibot/pwb.py login || exit 1
+pwb generate_user_files || exit 1
+pwb login || exit 1

@@ -1,7 +1,2 @@
-git+https://github.com/internetarchive/openlibrary-client.git@7e45d512d031970d2bf4f56ca23f6247f205a0a8#egg=openlibrary-client
--e git+https://github.com/wikimedia/pywikibot-core.git@7.0.0#egg=pywikibot
-# pywikibot deps
-mwparserfromhell>=0.5.2
-requests==2.31.0
-packaging
-wikitextparser>=0.47.5
+openlibrary-client @ git+https://github.com/internetarchive/openlibrary-client.git@ec1030fa173e32182830d6d8620d5136c1809d9f
+pywikibot==11.10.0
