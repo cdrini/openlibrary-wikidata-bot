@@ -136,8 +136,13 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
         if not key or key in seen:
             return []
         seen.add(key)
-        if author.type.get("key") != "/type/redirect":
+        type_key = author.type.get("key")
+        if type_key == "/type/author":
             return [author]
+        if type_key != "/type/redirect":
+            # Mostly /type/delete; saving one would revive it, since olclient always saves as /type/author.
+            write_error(wd_id, author.olid, author.name, "openlibrary_author_not_type_author", "type", type_key)
+            return []
         location = author.location
         if location and location.startswith("/authors/"):
             redirected_author = fetch_author(location.split("/authors/")[-1], wd_id)
@@ -190,10 +195,7 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
             redirected_authors = []
             for a in base_authors:
                 redirected_authors.extend(resolve_redirects(a, wd_id))
-            nonredirected_authors = [a for a in base_authors if a.type.get("key") == "/type/author"]
-
-            concat_authors = redirected_authors + nonredirected_authors
-            authors = list({a.olid: a for a in concat_authors}.values()) # unique
+            authors = list({a.olid: a for a in redirected_authors}.values()) # unique
 
             # all results are redirects or no authors found: don't change anything
             if len(authors) == 0:

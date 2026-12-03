@@ -252,16 +252,32 @@ def test_redirect_loop_is_skipped(job, run_job, ol_server, ol_responses, dump_ro
     assert read_problems(problems_csv) == []
 
 
-def test_deleted_author_is_edited_and_revived(job, run_job, ol_server, ol_responses):
-    # CURRENT BEHAVIOUR: resolve_redirects returns any non-redirect, and
-    # olclient always saves authors as /type/author, so a deleted author is
-    # brought back. No recorded author is deleted; built from a real one.
+def test_deleted_author_is_reported_not_saved(job, run_job, ol_server, ol_responses, problems_csv):
+    # No recorded author is deleted; built from a real one.
     ol_responses['/authors/OL10649806A.json']['type'] = {'key': '/type/delete'}
 
-    run_job('Q30174484')
+    run_job('Q30174484', 'Q6139777')
 
-    saved = get_saved_authors_by_olid(ol_server)['OL10649806A']
-    assert saved['type'] == {'key': '/type/author'}
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert read_problems(problems_csv) == [[
+        'Q30174484', 'OL10649806A', 'Kalle Virtapohja',
+        'openlibrary_author_not_type_author', 'type', '/type/delete',
+    ]]
+
+
+def test_deleted_redirect_target_is_reported_not_saved(job, run_job, ol_server, ol_responses, problems_csv):
+    # Q6139777's only P648, OL1023453A, redirects to OL11968931A; built by
+    # marking that real target deleted.
+    target = ol_responses['/authors/OL11968931A.json']
+    target['type'] = {'key': '/type/delete'}
+
+    run_job('Q6139777')
+
+    assert ol_server == []
+    assert read_problems(problems_csv) == [[
+        'Q6139777', 'OL11968931A', target['name'],
+        'openlibrary_author_not_type_author', 'type', '/type/delete',
+    ]]
 
 
 def test_row_without_p648_is_skipped(job, run_job, ol_server, problems_csv):
