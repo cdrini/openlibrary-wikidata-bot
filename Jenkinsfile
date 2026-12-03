@@ -1,8 +1,29 @@
+// Runs a shell script with the HTTPS_PROXY_CREDENTIALS_ID login, if any, added to
+// HTTPS_PROXY. Tracing is off while it's added: Jenkins masks the raw password in
+// the log, but not its URL-encoded form. Python's HTTP clients prefer a lowercase
+// https_proxy, so that's set too, in case the agent defines one.
+def shWithProxyCredentials(String script) {
+  if (!params.HTTPS_PROXY_CREDENTIALS_ID) {
+    sh script
+    return
+  }
+  withCredentials([usernamePassword(credentialsId: params.HTTPS_PROXY_CREDENTIALS_ID, usernameVariable: 'HTTPS_PROXY_USERNAME', passwordVariable: 'HTTPS_PROXY_PASSWORD')]) {
+    sh '''
+      set +x
+      HTTPS_PROXY="$(python3 add-proxy-credentials.py)"
+      export HTTPS_PROXY https_proxy="$HTTPS_PROXY"
+      unset HTTPS_PROXY_USERNAME HTTPS_PROXY_PASSWORD
+      set -x
+    ''' + script
+  }
+}
+
 pipeline {
   parameters {
       string(name: 'PIP_INDEX_URL', defaultValue: '')
       string(name: 'APT_MIRROR', defaultValue: '', description: 'An apt mirror url, if needed')
       string(name: 'HTTPS_PROXY', defaultValue: '', description: 'An HTTPS proxy URL, if needed')
+      string(name: 'HTTPS_PROXY_CREDENTIALS_ID', defaultValue: '', description: 'ID of a username/password credential to log in to HTTPS_PROXY with while the jobs run, if needed')
       string(name: 'NO_PROXY', defaultValue: '', description: 'A comma-separated list of hosts to not proxy')
       booleanParam(name: 'RUN_SYNC_EDITION_OLIDS_BY_ISBNS', defaultValue: true, description: 'Run sync_edition_olids_by_isbns job')
       string(name: 'SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT', defaultValue: '', description: 'Max edits per site for sync_edition_olids_by_isbns; empty for no limit')
@@ -50,7 +71,7 @@ pipeline {
       }
       steps {
         // Build parameters are also env vars; reading the limit in the shell keeps it out of Groovy interpolation
-        sh 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns.py ${SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT:+--limit="$SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT"}'
+        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns.py ${SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT:+--limit="$SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT"}'
       }
     }
     stage('sync_author_identifiers_from_wikidata') {
@@ -63,7 +84,7 @@ pipeline {
           python3 -c 'import gzip, shutil, sys, urllib.request; shutil.copyfileobj(gzip.open(urllib.request.urlopen(sys.argv[1])), sys.stdout.buffer)' \
             "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" > ol_dump_wikidata.tsv
         '''
-        sh 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv"'
+        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv"'
       }
     }
   }
