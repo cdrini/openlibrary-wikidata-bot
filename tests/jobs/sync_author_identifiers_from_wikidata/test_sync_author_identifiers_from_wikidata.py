@@ -11,7 +11,6 @@ import logging
 from pathlib import Path
 
 import pytest
-import requests
 
 READ_ONLY_OL_FIELDS = {'revision', 'latest_revision', 'created', 'last_modified'}
 SAVE_COMMENT = '[sync_author_identifiers_with_wikidata] add wikidata remote identifiers'
@@ -94,13 +93,21 @@ def test_merge_remote_ids_for_author_without_any(job, ol_server, ol_responses):
     assert job.merge_remote_ids(author, {'viaf': '53649752'}, 'Q30174484') == ({'viaf': '53649752'}, 0)
 
 
-def test_merge_remote_ids_ignores_wikidata_key(job, ol_server):
-    # CURRENT BEHAVIOUR: only the identifiers in WD_PID_TO_OL_IDENTIFIER_NAME
-    # are merged, so the QID the job puts in incoming_ids never reaches OL.
+def test_merge_remote_ids_adds_wikidata_key(job, ol_server):
     author = get_author(job, 'OL1033063A')
     merged, conflicts = job.merge_remote_ids(author, {'wikidata': 'Q1342895'}, 'Q1342895')
-    assert 'wikidata' not in merged
+    assert merged['wikidata'] == 'Q1342895'
     assert conflicts == 0
+
+
+def test_merge_remote_ids_reports_conflicting_wikidata_key(job, ol_server, problems_csv):
+    # OL1007046A lists Q108838306.
+    author = get_author(job, 'OL1007046A')
+    merged, conflicts = job.merge_remote_ids(author, {'wikidata': 'Q103405041'}, 'Q103405041')
+    assert (merged, conflicts) == ({'wikidata': 'Q108838306'}, 1)
+    assert [row[3:5] for row in read_problems(problems_csv)] == [
+        ['openlibrary_wikidata_remote_id_collision', 'wikidata'],
+    ]
 
 
 def test_merge_remote_ids_conflict_keeps_ol_ids_and_reports(job, ol_server, problems_csv):
@@ -138,10 +145,8 @@ def test_saved_author_keeps_its_existing_data(job, run_job, ol_server, ol_respon
             assert saved.get(field) == value, field
 
 
-def test_wikidata_qid_isnt_added_to_author(job, run_job, ol_server):
-    # CURRENT BEHAVIOUR: OL1033063A has no wikidata remote ID; the IMDb ID from
-    # Q1342895 is added, but the QID the job collects for it is dropped by
-    # merge_remote_ids.
+def test_wikidata_qid_is_added_to_author(job, run_job, ol_server):
+    # OL1033063A has no wikidata remote ID.
     run_job('Q1342895')
 
     saved = get_saved_authors_by_olid(ol_server)['OL1033063A']
@@ -151,27 +156,30 @@ def test_wikidata_qid_isnt_added_to_author(job, run_job, ol_server):
         'lc_naf': 'nr96044171',
         'opac_sbn': 'CFIV121643',
         'imdb': 'nm4756937',
+        'wikidata': 'Q1342895',
     }
 
 
-def test_author_listing_another_qid_isnt_flagged(job, run_job, ol_server, problems_csv):
-    # CURRENT BEHAVIOUR: OL1007046A lists Q108838306, yet Q103405041 claims it.
-    # The wikidata key isn't compared, so this goes unreported and the author
-    # is re-saved unchanged.
+def test_author_listing_another_qid_is_reported_not_saved(job, run_job, ol_server, problems_csv):
+    # OL1007046A lists Q108838306, yet Q103405041 claims it.
     run_job('Q103405041')
 
-    saved = get_saved_authors_by_olid(ol_server)['OL1007046A']
-    assert saved['remote_ids'] == {'wikidata': 'Q108838306'}
+    assert ol_server == []
+    assert read_problems(problems_csv) == [[
+        'Q103405041', 'OL1007046A', get_author(job, 'OL1007046A').name,
+        'openlibrary_wikidata_remote_id_collision', 'wikidata',
+        '{"ol": "Q108838306", "wd": "Q103405041"}',
+    ]]
+
+
+def test_author_with_nothing_new_isnt_saved(job, run_job, ol_server, problems_csv, caplog):
+    # OL103823A already has every ID Q2773193 has.
+    with caplog.at_level(logging.INFO, logger=job.logger.name):
+        run_job('Q2773193')
+
+    assert ol_server == []
+    assert 'new remote_ids' not in caplog.text
     assert read_problems(problems_csv) == []
-
-
-def test_author_with_nothing_new_is_still_saved(job, run_job, ol_server, ol_responses):
-    # CURRENT BEHAVIOUR: OL103823A already has every ID Q2773193 has, but is
-    # PUT anyway (infobase drops the no-op save server-side).
-    run_job('Q2773193')
-
-    saved = get_saved_authors_by_olid(ol_server)['OL103823A']
-    assert saved['remote_ids'] == ol_responses['/authors/OL103823A.json']['remote_ids']
 
 
 def test_conflicting_identifier_skips_author(job, run_job, ol_server, problems_csv):
@@ -186,7 +194,11 @@ def test_conflicting_identifier_skips_author(job, run_job, ol_server, problems_c
     ]]
 
 
-def test_multiple_wikidata_values_are_reported_not_merged(job, run_job, ol_server, problems_csv):
+def test_multiple_wikidata_values_are_reported_not_merged(job, run_job, ol_server, ol_responses, problems_csv):
+    # OL10817297A already has every other ID; its QID is removed so the
+    # author has something to save.
+    del ol_responses['/authors/OL10817297A.json']['remote_ids']['wikidata']
+
     run_job('Q25675725')
 
     assert read_problems(problems_csv) == [[
@@ -224,8 +236,12 @@ def test_redirect_to_another_matched_author_counts_once(job, run_job, ol_server,
     assert read_problems(problems_csv) == []
 
 
-def test_redirect_chain_is_followed(job, run_job, ol_server, problems_csv):
+def test_redirect_chain_is_followed(job, run_job, ol_server, ol_responses, problems_csv):
     # OL6638628A -> OL6630423A -> OL1037926A, all three listed on Q16037615.
+    # OL1037926A already has every ID; its QID is removed so the author has
+    # something to save.
+    del ol_responses['/authors/OL1037926A.json']['remote_ids']['wikidata']
+
     run_job('Q16037615')
 
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL1037926A']
@@ -253,16 +269,32 @@ def test_redirect_loop_is_skipped(job, run_job, ol_server, ol_responses, dump_ro
     assert read_problems(problems_csv) == []
 
 
-def test_deleted_author_is_edited_and_revived(job, run_job, ol_server, ol_responses):
-    # CURRENT BEHAVIOUR: resolve_redirects returns any non-redirect, and
-    # olclient always saves authors as /type/author, so a deleted author is
-    # brought back. No recorded author is deleted; built from a real one.
+def test_deleted_author_is_reported_not_saved(job, run_job, ol_server, ol_responses, problems_csv):
+    # No recorded author is deleted; built from a real one.
     ol_responses['/authors/OL10649806A.json']['type'] = {'key': '/type/delete'}
 
-    run_job('Q30174484')
+    run_job('Q30174484', 'Q6139777')
 
-    saved = get_saved_authors_by_olid(ol_server)['OL10649806A']
-    assert saved['type'] == {'key': '/type/author'}
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert read_problems(problems_csv) == [[
+        'Q30174484', 'OL10649806A', 'Kalle Virtapohja',
+        'openlibrary_author_not_type_author', 'type', '/type/delete',
+    ]]
+
+
+def test_deleted_redirect_target_is_reported_not_saved(job, run_job, ol_server, ol_responses, problems_csv):
+    # Q6139777's only P648, OL1023453A, redirects to OL11968931A; built by
+    # marking that real target deleted.
+    target = ol_responses['/authors/OL11968931A.json']
+    target['type'] = {'key': '/type/delete'}
+
+    run_job('Q6139777')
+
+    assert ol_server == []
+    assert read_problems(problems_csv) == [[
+        'Q6139777', 'OL11968931A', target['name'],
+        'openlibrary_author_not_type_author', 'type', '/type/delete',
+    ]]
 
 
 def test_row_without_p648_is_skipped(job, run_job, ol_server, problems_csv):
@@ -298,35 +330,61 @@ def test_dry_run_saves_nothing_but_still_reports(job, run_job, ol_server, proble
     assert "new remote_ids for OL10649806A: {'wikidata': 'Q30174484', 'viaf': '53649752'}" in caplog.text
 
 
-def test_first_dump_row_is_skipped(job, run_job, ol_server):
-    # CURRENT BEHAVIOUR: the job skips line one as a header, but the dump the
-    # Jenkinsfile pipes in has none (the 2026-11-30 dump starts with the
-    # Q327526 row), so the first real row is never synced.
-    run_job('Q30174484', 'Q6139777', header=False)
+def test_first_dump_row_is_synced(job, run_job, ol_server):
+    # The dump the Jenkinsfile pipes in has no header line (the 2026-11-30 dump
+    # starts with the Q327526 row).
+    run_job('Q30174484', 'Q6139777')
 
-    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A', 'OL11968931A']
 
 
-def test_missing_ol_author_aborts_the_run(job, run_job, ol_server, dump_rows):
-    # CURRENT BEHAVIOUR: a P648 naming an author OL doesn't have (a 404) raises
-    # out of the job, so no later row is synced. Built from a real row with an
-    # author ID that isn't recorded.
+MISSING_AUTHOR_PROBLEM = [
+    'OL999999999A', '', 'openlibrary_author_fetch_failed', 'ol_id',
+    '404 Client Error: Not Found for url: https://openlibrary.org/authors/OL999999999A.json',
+]
+
+
+def test_missing_ol_author_is_reported_and_run_continues(job, run_job, ol_server, dump_rows, problems_csv):
+    # Built from a real row with an author ID that isn't recorded, which the
+    # replay serves as a 404.
     set_p648(dump_rows['Q30174484']['item'], 'OL999999999A')
 
-    with pytest.raises(requests.HTTPError):
-        run_job('Q30174484', 'Q6139777')
-    assert ol_server == []
+    run_job('Q30174484', 'Q6139777')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert read_problems(problems_csv) == [['Q30174484', *MISSING_AUTHOR_PROBLEM]]
+
+
+def test_found_author_is_synced_next_to_a_missing_one(job, run_job, ol_server, dump_rows, problems_csv):
+    set_p648(dump_rows['Q30174484']['item'], 'OL999999999A', 'OL10649806A')
+
+    run_job('Q30174484')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A']
+    assert read_problems(problems_csv) == [['Q30174484', *MISSING_AUTHOR_PROBLEM]]
+
+
+def test_redirect_to_missing_author_is_reported_and_run_continues(job, run_job, ol_server, ol_responses, problems_csv):
+    # Q6139777's only P648, OL1023453A, redirects to OL11968931A; pointed at an
+    # author ID that isn't recorded instead.
+    ol_responses['/authors/OL1023453A.json']['location'] = '/authors/OL999999999A'
+
+    run_job('Q6139777', 'Q30174484')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A']
+    assert read_problems(problems_csv) == [['Q6139777', *MISSING_AUTHOR_PROBLEM]]
 
 
 def test_unparseable_row_is_logged_and_skipped(job, run_job, ol_server, dump_rows, caplog):
-    # CURRENT BEHAVIOUR: the log call lacks its f prefix, so the row and the
-    # error are logged as literal placeholders. Built by truncating a real row.
+    # Built by truncating a real row.
     dump_rows['Q30174484']['item'] = '{"id": "Q30174484", "statements": {'
 
     with caplog.at_level(logging.ERROR, logger=job.logger.name):
         run_job('Q30174484', 'Q6139777')
 
-    assert 'Error parsing wikidata JSON on row {row} - {e}' in caplog.text
+    [message] = [r.getMessage() for r in caplog.records if 'Error parsing wikidata JSON' in r.getMessage()]
+    assert "on row ['Q30174484', " in message
+    assert ' - Expecting property name enclosed in double quotes' in message
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
 
 

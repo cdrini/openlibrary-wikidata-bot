@@ -11,6 +11,8 @@ import logging
 import re
 import sys
 
+import requests
+
 # Setup logger
 logger = logging.getLogger("jobs.sync_author_wikidata_ids")
 logger.setLevel(logging.DEBUG)
@@ -93,7 +95,7 @@ def merge_remote_ids(author, incoming_ids, wd_id) -> tuple[dict[str, str], int]:
     output = deepcopy(getattr(author, "remote_ids", {}))
     # Count
     conflicts = 0
-    for identifier in WD_PID_TO_OL_IDENTIFIER_NAME.values():
+    for identifier in [*WD_PID_TO_OL_IDENTIFIER_NAME.values(), "wikidata"]:
         if (
             identifier in output
             and identifier in incoming_ids
@@ -117,28 +119,42 @@ def merge_remote_ids(author, incoming_ids, wd_id) -> tuple[dict[str, str], int]:
 
 def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
     ol = OpenLibrary()
-    
+
+    # olclient raises HTTPError on a 4xx (e.g. a stale or mistyped OLID), or on a 5xx once its retries run out.
+    def fetch_author(olid, wd_id):
+        try:
+            return ol.Author.get(olid)
+        except requests.HTTPError as e:
+            write_error(wd_id, olid, "", "openlibrary_author_fetch_failed", "ol_id", str(e))
+            return None
+
     # Follow author redirects until it either hits an object of /type/author or is determined to be an infinite loop redirect.
-    def resolve_redirects(author, seen=None):
+    def resolve_redirects(author, wd_id, seen=None):
         if seen is None:
             seen = set()
         key = author.olid
         if not key or key in seen:
             return []
         seen.add(key)
-        if author.type.get("key") != "/type/redirect":
+        type_key = author.type.get("key")
+        if type_key == "/type/author":
             return [author]
+        if type_key != "/type/redirect":
+            # Mostly /type/delete; saving one would revive it, since olclient always saves as /type/author.
+            write_error(wd_id, author.olid, author.name, "openlibrary_author_not_type_author", "type", type_key)
+            return []
         location = author.location
         if location and location.startswith("/authors/"):
-            redirected_author = ol.Author.get(location.split("/authors/")[-1])
-            return resolve_redirects(redirected_author, seen)
+            redirected_author = fetch_author(location.split("/authors/")[-1], wd_id)
+            if redirected_author is None:
+                return []
+            return resolve_redirects(redirected_author, wd_id, seen)
         return []
 
     csv.field_size_limit(sys.maxsize)
 
     # Read in the wikidata DB dump
     with open(sql_path, mode="r", encoding="utf-8") as file:
-        next(file)  # skip the header line
         reader = csv.reader(file, delimiter="\t")  # Read as TSV
         for row in reader:
             assert len(row) == 3
@@ -149,7 +165,7 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
             try:
                 parsed_wikidata_json = json.loads(wikidata_col_raw)
             except json.JSONDecodeError as e:
-                logger.error("Error parsing wikidata JSON on row {row} - {e}")
+                logger.error(f"Error parsing wikidata JSON on row {row} - {e}")
                 continue
             wd_statements = parsed_wikidata_json["statements"]
 
@@ -172,15 +188,14 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
                 continue
             wd_id = parsed_wikidata_json["id"]
 
-            base_authors = [ol.Author.get(ol_id) for ol_id in ol_ids]
+            base_authors = [
+                a for a in (fetch_author(ol_id, wd_id) for ol_id in ol_ids) if a is not None
+            ]
 
             redirected_authors = []
             for a in base_authors:
-                redirected_authors.extend(resolve_redirects(a))
-            nonredirected_authors = [a for a in base_authors if a.type.get("key") == "/type/author"]
-
-            concat_authors = redirected_authors + nonredirected_authors
-            authors = list({a.olid: a for a in concat_authors}.values()) # unique
+                redirected_authors.extend(resolve_redirects(a, wd_id))
+            authors = list({a.olid: a for a in redirected_authors}.values()) # unique
 
             # all results are redirects or no authors found: don't change anything
             if len(authors) == 0:
@@ -237,7 +252,9 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
                     )
 
             remote_ids, conflicts = merge_remote_ids(author, remote_ids, wd_id)
-            if not dry_run and not conflicts:
+            if conflicts or remote_ids == getattr(author, "remote_ids", {}):
+                continue
+            if not dry_run:
                 author.remote_ids = remote_ids
                 author.save(
                     "[sync_author_identifiers_with_wikidata] add wikidata remote identifiers"

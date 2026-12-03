@@ -37,13 +37,9 @@ def run_job(job, tmp_path, dump_rows, ol_server, problems_csv):
     written to a TSV the way the Jenkinsfile's dump is. An item that is a str is
     written as-is, so a test can feed the job JSON it can't parse.
     """
-    def _run_job(*qids, dry_run=False, header=True):
+    def _run_job(*qids, dry_run=False):
         sql_path = tmp_path / 'ol_dump_wikidata.tsv'
         with open(sql_path, 'w', newline='', encoding='utf-8') as f:
-            # The job skips line one as a header, which the real dump doesn't
-            # have (see test_first_dump_row_is_skipped).
-            if header:
-                f.write('wikidata_id\twikidata_json\tupdated\n')
             writer = csv.writer(f, delimiter='\t', lineterminator='\n')
             for qid in qids:
                 item = dump_rows[qid]['item']
