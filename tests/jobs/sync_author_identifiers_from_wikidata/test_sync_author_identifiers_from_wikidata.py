@@ -93,13 +93,21 @@ def test_merge_remote_ids_for_author_without_any(job, ol_server, ol_responses):
     assert job.merge_remote_ids(author, {'viaf': '53649752'}, 'Q30174484') == ({'viaf': '53649752'}, 0)
 
 
-def test_merge_remote_ids_ignores_wikidata_key(job, ol_server):
-    # CURRENT BEHAVIOUR: only the identifiers in WD_PID_TO_OL_IDENTIFIER_NAME
-    # are merged, so the QID the job puts in incoming_ids never reaches OL.
+def test_merge_remote_ids_adds_wikidata_key(job, ol_server):
     author = get_author(job, 'OL1033063A')
     merged, conflicts = job.merge_remote_ids(author, {'wikidata': 'Q1342895'}, 'Q1342895')
-    assert 'wikidata' not in merged
+    assert merged['wikidata'] == 'Q1342895'
     assert conflicts == 0
+
+
+def test_merge_remote_ids_reports_conflicting_wikidata_key(job, ol_server, problems_csv):
+    # OL1007046A lists Q108838306.
+    author = get_author(job, 'OL1007046A')
+    merged, conflicts = job.merge_remote_ids(author, {'wikidata': 'Q103405041'}, 'Q103405041')
+    assert (merged, conflicts) == ({'wikidata': 'Q108838306'}, 1)
+    assert [row[3:5] for row in read_problems(problems_csv)] == [
+        ['openlibrary_wikidata_remote_id_collision', 'wikidata'],
+    ]
 
 
 def test_merge_remote_ids_conflict_keeps_ol_ids_and_reports(job, ol_server, problems_csv):
@@ -137,10 +145,8 @@ def test_saved_author_keeps_its_existing_data(job, run_job, ol_server, ol_respon
             assert saved.get(field) == value, field
 
 
-def test_wikidata_qid_isnt_added_to_author(job, run_job, ol_server):
-    # CURRENT BEHAVIOUR: OL1033063A has no wikidata remote ID; the IMDb ID from
-    # Q1342895 is added, but the QID the job collects for it is dropped by
-    # merge_remote_ids.
+def test_wikidata_qid_is_added_to_author(job, run_job, ol_server):
+    # OL1033063A has no wikidata remote ID.
     run_job('Q1342895')
 
     saved = get_saved_authors_by_olid(ol_server)['OL1033063A']
@@ -150,18 +156,20 @@ def test_wikidata_qid_isnt_added_to_author(job, run_job, ol_server):
         'lc_naf': 'nr96044171',
         'opac_sbn': 'CFIV121643',
         'imdb': 'nm4756937',
+        'wikidata': 'Q1342895',
     }
 
 
-def test_author_listing_another_qid_isnt_flagged(job, run_job, ol_server, problems_csv):
-    # CURRENT BEHAVIOUR: OL1007046A lists Q108838306, yet Q103405041 claims it.
-    # The wikidata key isn't compared, so this goes unreported and the author
-    # is re-saved unchanged.
+def test_author_listing_another_qid_is_reported_not_saved(job, run_job, ol_server, problems_csv):
+    # OL1007046A lists Q108838306, yet Q103405041 claims it.
     run_job('Q103405041')
 
-    saved = get_saved_authors_by_olid(ol_server)['OL1007046A']
-    assert saved['remote_ids'] == {'wikidata': 'Q108838306'}
-    assert read_problems(problems_csv) == []
+    assert ol_server == []
+    assert read_problems(problems_csv) == [[
+        'Q103405041', 'OL1007046A', get_author(job, 'OL1007046A').name,
+        'openlibrary_wikidata_remote_id_collision', 'wikidata',
+        '{"ol": "Q108838306", "wd": "Q103405041"}',
+    ]]
 
 
 def test_author_with_nothing_new_is_still_saved(job, run_job, ol_server, ol_responses):

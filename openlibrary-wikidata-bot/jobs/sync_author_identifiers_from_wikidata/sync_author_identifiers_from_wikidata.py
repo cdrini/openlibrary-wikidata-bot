@@ -95,7 +95,7 @@ def merge_remote_ids(author, incoming_ids, wd_id) -> tuple[dict[str, str], int]:
     output = deepcopy(getattr(author, "remote_ids", {}))
     # Count
     conflicts = 0
-    for identifier in WD_PID_TO_OL_IDENTIFIER_NAME.values():
+    for identifier in [*WD_PID_TO_OL_IDENTIFIER_NAME.values(), "wikidata"]:
         if (
             identifier in output
             and identifier in incoming_ids
