@@ -319,14 +319,15 @@ def test_missing_ol_author_aborts_the_run(job, run_job, ol_server, dump_rows):
 
 
 def test_unparseable_row_is_logged_and_skipped(job, run_job, ol_server, dump_rows, caplog):
-    # CURRENT BEHAVIOUR: the log call lacks its f prefix, so the row and the
-    # error are logged as literal placeholders. Built by truncating a real row.
+    # Built by truncating a real row.
     dump_rows['Q30174484']['item'] = '{"id": "Q30174484", "statements": {'
 
     with caplog.at_level(logging.ERROR, logger=job.logger.name):
         run_job('Q30174484', 'Q6139777')
 
-    assert 'Error parsing wikidata JSON on row {row} - {e}' in caplog.text
+    [message] = [r.getMessage() for r in caplog.records if 'Error parsing wikidata JSON' in r.getMessage()]
+    assert "on row ['Q30174484', " in message
+    assert ' - Expecting property name enclosed in double quotes' in message
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
 
 

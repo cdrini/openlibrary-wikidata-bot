@@ -149,7 +149,7 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
             try:
                 parsed_wikidata_json = json.loads(wikidata_col_raw)
             except json.JSONDecodeError as e:
-                logger.error("Error parsing wikidata JSON on row {row} - {e}")
+                logger.error(f"Error parsing wikidata JSON on row {row} - {e}")
                 continue
             wd_statements = parsed_wikidata_json["statements"]
 
