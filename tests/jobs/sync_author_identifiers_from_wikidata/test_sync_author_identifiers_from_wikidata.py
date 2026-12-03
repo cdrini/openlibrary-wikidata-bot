@@ -11,7 +11,6 @@ import logging
 from pathlib import Path
 
 import pytest
-import requests
 
 READ_ONLY_OL_FIELDS = {'revision', 'latest_revision', 'created', 'last_modified'}
 SAVE_COMMENT = '[sync_author_identifiers_with_wikidata] add wikidata remote identifiers'
@@ -306,15 +305,41 @@ def test_first_dump_row_is_synced(job, run_job, ol_server):
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A', 'OL11968931A']
 
 
-def test_missing_ol_author_aborts_the_run(job, run_job, ol_server, dump_rows):
-    # CURRENT BEHAVIOUR: a P648 naming an author OL doesn't have (a 404) raises
-    # out of the job, so no later row is synced. Built from a real row with an
-    # author ID that isn't recorded.
+MISSING_AUTHOR_PROBLEM = [
+    'OL999999999A', '', 'openlibrary_author_fetch_failed', 'ol_id',
+    '404 Client Error: Not Found for url: https://openlibrary.org/authors/OL999999999A.json',
+]
+
+
+def test_missing_ol_author_is_reported_and_run_continues(job, run_job, ol_server, dump_rows, problems_csv):
+    # Built from a real row with an author ID that isn't recorded, which the
+    # replay serves as a 404.
     set_p648(dump_rows['Q30174484']['item'], 'OL999999999A')
 
-    with pytest.raises(requests.HTTPError):
-        run_job('Q30174484', 'Q6139777')
-    assert ol_server == []
+    run_job('Q30174484', 'Q6139777')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL11968931A']
+    assert read_problems(problems_csv) == [['Q30174484', *MISSING_AUTHOR_PROBLEM]]
+
+
+def test_found_author_is_synced_next_to_a_missing_one(job, run_job, ol_server, dump_rows, problems_csv):
+    set_p648(dump_rows['Q30174484']['item'], 'OL999999999A', 'OL10649806A')
+
+    run_job('Q30174484')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A']
+    assert read_problems(problems_csv) == [['Q30174484', *MISSING_AUTHOR_PROBLEM]]
+
+
+def test_redirect_to_missing_author_is_reported_and_run_continues(job, run_job, ol_server, ol_responses, problems_csv):
+    # Q6139777's only P648, OL1023453A, redirects to OL11968931A; pointed at an
+    # author ID that isn't recorded instead.
+    ol_responses['/authors/OL1023453A.json']['location'] = '/authors/OL999999999A'
+
+    run_job('Q6139777', 'Q30174484')
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A']
+    assert read_problems(problems_csv) == [['Q6139777', *MISSING_AUTHOR_PROBLEM]]
 
 
 def test_unparseable_row_is_logged_and_skipped(job, run_job, ol_server, dump_rows, caplog):

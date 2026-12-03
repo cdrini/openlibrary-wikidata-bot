@@ -11,6 +11,8 @@ import logging
 import re
 import sys
 
+import requests
+
 # Setup logger
 logger = logging.getLogger("jobs.sync_author_wikidata_ids")
 logger.setLevel(logging.DEBUG)
@@ -117,9 +119,17 @@ def merge_remote_ids(author, incoming_ids, wd_id) -> tuple[dict[str, str], int]:
 
 def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
     ol = OpenLibrary()
-    
+
+    # olclient raises HTTPError on a 4xx (e.g. a stale or mistyped OLID), or on a 5xx once its retries run out.
+    def fetch_author(olid, wd_id):
+        try:
+            return ol.Author.get(olid)
+        except requests.HTTPError as e:
+            write_error(wd_id, olid, "", "openlibrary_author_fetch_failed", "ol_id", str(e))
+            return None
+
     # Follow author redirects until it either hits an object of /type/author or is determined to be an infinite loop redirect.
-    def resolve_redirects(author, seen=None):
+    def resolve_redirects(author, wd_id, seen=None):
         if seen is None:
             seen = set()
         key = author.olid
@@ -130,8 +140,10 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
             return [author]
         location = author.location
         if location and location.startswith("/authors/"):
-            redirected_author = ol.Author.get(location.split("/authors/")[-1])
-            return resolve_redirects(redirected_author, seen)
+            redirected_author = fetch_author(location.split("/authors/")[-1], wd_id)
+            if redirected_author is None:
+                return []
+            return resolve_redirects(redirected_author, wd_id, seen)
         return []
 
     csv.field_size_limit(sys.maxsize)
@@ -171,11 +183,13 @@ def consolidate_remote_author_ids(sql_path: str, dry_run: bool = True) -> None:
                 continue
             wd_id = parsed_wikidata_json["id"]
 
-            base_authors = [ol.Author.get(ol_id) for ol_id in ol_ids]
+            base_authors = [
+                a for a in (fetch_author(ol_id, wd_id) for ol_id in ol_ids) if a is not None
+            ]
 
             redirected_authors = []
             for a in base_authors:
-                redirected_authors.extend(resolve_redirects(a))
+                redirected_authors.extend(resolve_redirects(a, wd_id))
             nonredirected_authors = [a for a in base_authors if a.type.get("key") == "/type/author"]
 
             concat_authors = redirected_authors + nonredirected_authors
