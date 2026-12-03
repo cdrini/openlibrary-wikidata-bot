@@ -1,5 +1,5 @@
 """
-Tests for jobs/sync_author_identifiers_from_wikidata.py, replaying real rows of
+Tests for the sync_author_identifiers_from_wikidata job, replaying real rows of
 the Wikidata dump and real Open Library authors (see record_fixtures.py for
 what each Wikidata item exercises, and conftest.py for how the job is run).
 

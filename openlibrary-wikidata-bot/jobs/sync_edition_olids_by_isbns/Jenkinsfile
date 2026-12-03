@@ -23,11 +23,9 @@ pipeline {
       string(name: 'PIP_INDEX_URL', defaultValue: '')
       string(name: 'APT_MIRROR', defaultValue: '', description: 'An apt mirror url, if needed')
       string(name: 'HTTPS_PROXY', defaultValue: '', description: 'An HTTPS proxy URL, if needed')
-      string(name: 'HTTPS_PROXY_CREDENTIALS_ID', defaultValue: '', description: 'ID of a username/password credential to log in to HTTPS_PROXY with while the jobs run, if needed')
+      string(name: 'HTTPS_PROXY_CREDENTIALS_ID', defaultValue: '', description: 'ID of a username/password credential to log in to HTTPS_PROXY with while the job runs, if needed')
       string(name: 'NO_PROXY', defaultValue: '', description: 'A comma-separated list of hosts to not proxy')
-      booleanParam(name: 'RUN_SYNC_EDITION_OLIDS_BY_ISBNS', defaultValue: true, description: 'Run sync_edition_olids_by_isbns job')
-      string(name: 'SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT', defaultValue: '', description: 'Max edits per site for sync_edition_olids_by_isbns; empty for no limit')
-      booleanParam(name: 'RUN_SYNC_AUTHOR_IDENTIFIERS_FROM_WIKIDATA', defaultValue: true, description: 'Run sync_author_identifiers_from_wikidata job')
+      string(name: 'LIMIT', defaultValue: '', description: 'Max edits per site; empty for no limit')
   }
   agent {
     dockerfile {
@@ -49,16 +47,7 @@ pipeline {
     stage('Setup') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'openlibrary-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          // Single-quoted so the shell, not Groovy, expands the credentials
-          sh '''
-            mkdir "$PYWIKIBOT_DIR"
-            pwb generate_user_files -family:wikidata -lang:wikidata -user:"$USERNAME" -dir:"$PYWIKIBOT_DIR"
-            echo 'password_file = "user-password.cfg"' >> "$PYWIKIBOT_DIR/user-config.py"
-            # pywikibot reads the password from here when logging in; keep it private
-            (umask 077 && python3 -c 'import os; print(repr((os.environ["USERNAME"], os.environ["PASSWORD"])))' > "$PYWIKIBOT_DIR/user-password.cfg")
-            # Fail early on bad credentials rather than at the job's first edit
-            pwb login
-          '''
+          sh 'sh configure-pywikibot.sh'
         }
         withCredentials([usernamePassword(credentialsId: 'wikidata-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
           sh 'python3 configure-openlibrary-client.py'
@@ -66,32 +55,15 @@ pipeline {
       }
     }
     stage('Run Job') {
-      when {
-        expression { params.RUN_SYNC_EDITION_OLIDS_BY_ISBNS }
-      }
       steps {
         // Build parameters are also env vars; reading the limit in the shell keeps it out of Groovy interpolation
-        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns.py ${SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT:+--limit="$SYNC_EDITION_OLIDS_BY_ISBNS_LIMIT"}'
-      }
-    }
-    stage('sync_author_identifiers_from_wikidata') {
-      when {
-        expression { params.RUN_SYNC_AUTHOR_IDENTIFIERS_FROM_WIKIDATA }
-      }
-      steps {
-        // Streams and decompresses the dump; fails on HTTP errors and honours HTTPS_PROXY
-        sh '''
-          python3 -c 'import gzip, shutil, sys, urllib.request; shutil.copyfileobj(gzip.open(urllib.request.urlopen(sys.argv[1])), sys.stdout.buffer)' \
-            "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" > ol_dump_wikidata.tsv
-        '''
-        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv"'
+        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_edition_olids_by_isbns/sync_edition_olids_by_isbns.py ${LIMIT:+--limit="$LIMIT"}'
       }
     }
   }
   post {
     always {
       archiveArtifacts artifacts: 'logs/jobs/sync_edition_olids_by_isbns/*', allowEmptyArchive: true
-      archiveArtifacts artifacts: 'logs/jobs/sync_author_identifiers_from_wikidata/*', allowEmptyArchive: true
       deleteDir() // Delete the workspace
     }
   }

@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).parents[2]))
 from recording import create_session, fetch_ol_json, write_fixture  # noqa: E402
 
 FIXTURES_DIR = Path(__file__).parent / 'fixtures'
-JOB_PATH = Path(__file__).parents[3] / 'openlibrary-wikidata-bot' / 'jobs' / 'sync_author_identifiers_from_wikidata.py'
+JOB_PATH = Path(__file__).parents[3] / 'openlibrary-wikidata-bot' / 'jobs' / 'sync_author_identifiers_from_wikidata' / 'sync_author_identifiers_from_wikidata.py'
 DUMP_URL = 'https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz'
 # The cases sat within the first 5000 rows of the 2026-11-30 dump.
 MAX_DUMP_ROWS = 20000

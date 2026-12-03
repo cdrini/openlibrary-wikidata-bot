@@ -35,7 +35,7 @@ def import_job(tmp_path_factory):
         cwd = os.getcwd()
         os.chdir(tmp_path_factory.mktemp(f'{name}_cwd'))
         try:
-            spec = importlib.util.spec_from_file_location(name, JOBS_DIR / f'{name}.py')
+            spec = importlib.util.spec_from_file_location(name, JOBS_DIR / name / f'{name}.py')
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
         finally:
