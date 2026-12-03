@@ -40,7 +40,7 @@ def import_job(tmp_path_factory):
 
 
 @pytest.fixture(autouse=True)
-def isolated_home(tmp_path, monkeypatch):
+def isolate_home(tmp_path, monkeypatch):
     """olclient reads and writes its config under ~, so point ~ somewhere disposable."""
     monkeypatch.setenv('HOME', str(tmp_path))
 

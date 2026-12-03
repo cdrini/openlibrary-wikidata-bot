@@ -31,11 +31,11 @@ class FakeWikidata:
         self.rows = self.all_rows
         self.added_claims = []
 
-    def only(self, *qids):
+    def restrict_query_to_items(self, *qids):
         """Make the query return just the recorded rows for these items."""
         self.rows = [r for r in self.all_rows if r['item'].split('/')[-1] in qids]
 
-    def claims_by_item(self):
+    def get_claims_by_item(self):
         """Return {qid: [(property, target), ...]} for every claim added."""
         result = {}
         for qid, claim in self.added_claims:

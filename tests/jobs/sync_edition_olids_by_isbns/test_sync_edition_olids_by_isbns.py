@@ -10,7 +10,7 @@ import pytest
 READ_ONLY_OL_FIELDS = {'revision', 'latest_revision', 'created', 'last_modified'}
 
 
-def puts_by_olid(puts):
+def get_saved_editions_by_olid(puts):
     """Return {olid: saved body} for the captured OL PUTs."""
     return {p['path'].split('/')[-1].removesuffix('.json'): p['body'] for p in puts}
 
@@ -33,23 +33,23 @@ def test_remove_dupes_keeps_first_occurrence_in_order(job):
 
 def test_links_edition_in_both_directions(job, ol_server, wikidata):
     # ISBN-10 and ISBN-13 both resolve to the same OL edition: linked once.
-    wikidata.only('Q136774225')
+    wikidata.restrict_query_to_items('Q136774225')
     job.sync_edition_olids_by_isbns()
 
     assert [p['path'] for p in ol_server] == ['/books/OL46085074M.json']
     saved = ol_server[0]['body']
     assert saved['identifiers']['wikidata'] == ['Q136774225']
     assert saved['_comment'] == '[sync_edition_olids] add wikidata identifier'
-    assert wikidata.claims_by_item() == {'Q136774225': [('P648', 'OL46085074M')]}
+    assert wikidata.get_claims_by_item() == {'Q136774225': [('P648', 'OL46085074M')]}
 
 
 def test_saved_edition_keeps_its_existing_data(job, ol_server, ol_responses, wikidata):
     # OL12172003M has three authors, a work, and a goodreads identifier.
-    wikidata.only('Q107426614')
+    wikidata.restrict_query_to_items('Q107426614')
     job.sync_edition_olids_by_isbns()
 
     original = ol_responses['/books/OL12172003M.json']
-    saved = puts_by_olid(ol_server)['OL12172003M']
+    saved = get_saved_editions_by_olid(ol_server)['OL12172003M']
     assert saved['identifiers'] == {'goodreads': ['1222654'], 'wikidata': ['Q107426614']}
     for field, value in original.items():
         if field not in READ_ONLY_OL_FIELDS | {'identifiers'}:
@@ -58,26 +58,26 @@ def test_saved_edition_keeps_its_existing_data(job, ol_server, ol_responses, wik
 
 def test_isbn_missing_from_ol_doesnt_block_the_other(job, ol_server, wikidata, caplog):
     # Two ISBN-13s; only 9781884989193 is on Open Library.
-    wikidata.only('Q107426614')
+    wikidata.restrict_query_to_items('Q107426614')
     with caplog.at_level(logging.WARNING):
         job.sync_edition_olids_by_isbns()
 
-    assert list(puts_by_olid(ol_server)) == ['OL12172003M']
-    assert wikidata.claims_by_item() == {'Q107426614': [('P648', 'OL12172003M')]}
+    assert list(get_saved_editions_by_olid(ol_server)) == ['OL12172003M']
+    assert wikidata.get_claims_by_item() == {'Q107426614': [('P648', 'OL12172003M')]}
     assert 'Q107426614 has multiple isbn13s (2)' in caplog.text
 
 
 def test_isbn10_with_x_check_digit(job, ol_server, wikidata):
-    wikidata.only('Q135406912')
+    wikidata.restrict_query_to_items('Q135406912')
     job.sync_edition_olids_by_isbns()
 
-    saved = puts_by_olid(ol_server)
+    saved = get_saved_editions_by_olid(ol_server)
     assert saved['OL61977907M']['identifiers'] == {'wikidata': ['Q135406912']}
-    assert wikidata.claims_by_item() == {'Q135406912': [('P648', 'OL61977907M')]}
+    assert wikidata.get_claims_by_item() == {'Q135406912': [('P648', 'OL61977907M')]}
 
 
 def test_item_with_no_ol_match_is_left_alone(job, ol_server, wikidata):
-    wikidata.only('Q100975419')
+    wikidata.restrict_query_to_items('Q100975419')
     job.sync_edition_olids_by_isbns()
 
     assert ol_server == []
@@ -86,24 +86,24 @@ def test_item_with_no_ol_match_is_left_alone(job, ol_server, wikidata):
 
 def test_edition_already_listing_the_qid_isnt_resaved(job, ol_server, wikidata):
     # OL25075387M already has Q100951991; Wikidata still gets the OL ID.
-    wikidata.only('Q100951991')
+    wikidata.restrict_query_to_items('Q100951991')
     job.sync_edition_olids_by_isbns()
 
     assert ol_server == []
-    assert wikidata.claims_by_item() == {'Q100951991': [('P648', 'OL25075387M')]}
+    assert wikidata.get_claims_by_item() == {'Q100951991': [('P648', 'OL25075387M')]}
 
 
 def test_qid_matching_two_editions_links_both(job, ol_server, wikidata, caplog):
     # Each ISBN-13 is a different OL edition, and OL26110150M already lists a
     # different QID; the job appends rather than replaces.
-    wikidata.only('Q139723109')
+    wikidata.restrict_query_to_items('Q139723109')
     with caplog.at_level(logging.WARNING):
         job.sync_edition_olids_by_isbns()
 
-    saved = puts_by_olid(ol_server)
+    saved = get_saved_editions_by_olid(ol_server)
     assert saved['OL34556737M']['identifiers']['wikidata'] == ['Q139723109']
     assert saved['OL26110150M']['identifiers']['wikidata'] == ['Q107481700', 'Q139723109']
-    assert sorted(wikidata.claims_by_item()['Q139723109']) == [
+    assert sorted(wikidata.get_claims_by_item()['Q139723109']) == [
         ('P648', 'OL26110150M'),
         ('P648', 'OL34556737M'),
     ]
@@ -124,4 +124,4 @@ def test_limit_stops_after_either_side_reaches_it(job, ol_server, wikidata):
     job.sync_edition_olids_by_isbns(limit=1)
 
     assert ol_server == []
-    assert wikidata.claims_by_item() == {'Q100951991': [('P648', 'OL25075387M')]}
+    assert wikidata.get_claims_by_item() == {'Q100951991': [('P648', 'OL25075387M')]}
