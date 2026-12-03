@@ -1,21 +1,7 @@
 """Fixtures and fakes for the sync_edition_olids_by_isbns job's tests."""
-import json
-from pathlib import Path
 from unittest import mock
 
 import pytest
-
-FIXTURES_DIR = Path(__file__).parent / 'fixtures'
-
-
-def load_json(path: Path):
-    """Load a JSON fixture file."""
-    return json.loads(path.read_text(encoding='utf-8'))
-
-
-@pytest.fixture
-def ol_responses():
-    return load_json(FIXTURES_DIR / 'openlibrary_responses.json')
 
 
 @pytest.fixture(scope='session')
@@ -44,12 +30,12 @@ class FakeWikidata:
 
 
 @pytest.fixture
-def wikidata(job, monkeypatch):
+def wikidata(job, load_fixture, monkeypatch):
     """
     Point the job's pywikibot usage at a FakeWikidata. Claims are still real
     pywikibot.Claim objects, built against a repo that knows P648's type.
     """
-    fake = FakeWikidata(load_json(FIXTURES_DIR / 'wikidata_sparql_rows.json'))
+    fake = FakeWikidata(load_fixture('wikidata_sparql_rows.json'))
     repo = mock.Mock(name='wikidata_repo')
     repo.getPropertyType.return_value = 'external-id'
     site = mock.Mock(name='wikidata_site')
