@@ -9,6 +9,7 @@ import os
 import re
 import tempfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import responses
@@ -75,7 +76,8 @@ def ol_responses(load_fixture):
 def ol_server(ol_responses):
     """
     Replay ol_responses for GETs and capture PUTs.
-    Unrecorded GETs get a 404, which olclient doesn't retry.
+    Unrecorded GETs get a 404, which olclient doesn't retry. /api/get_many
+    returns whichever of its keys have a recorded {key}.json.
 
     Yields a list that collects each PUT as {'path': ..., 'body': ...}.
     """
@@ -83,6 +85,10 @@ def ol_server(ol_responses):
 
     def serve_get(request):
         path = request.url[len(OL_BASE_URL):]
+        if path.startswith('/api/get_many?'):
+            keys = json.loads(parse_qs(urlsplit(path).query)['keys'][0])
+            result = {key: ol_responses[f'{key}.json'] for key in keys if f'{key}.json' in ol_responses}
+            return 200, {}, json.dumps({'status': 'ok', 'result': result})
         if path not in ol_responses:
             return 404, {}, json.dumps({'error': f'no recorded response for {path}'})
         return 200, {}, json.dumps(ol_responses[path])
