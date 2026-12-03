@@ -5,7 +5,7 @@ ARG APT_MIRROR=""
 ARG HTTPS_PROXY=""
 ARG NO_PROXY=""
 
-# Dependencies needed mostly by pywikibot
+# git for pip installs from git, curl for the Jenkins jobs
 ENV DEBIAN_FRONTEND=noninteractive
 RUN if [ -n "$APT_MIRROR" ]; then \
         echo "deb $APT_MIRROR/debian trixie main contrib non-free" > /etc/apt/sources.list && \
@@ -21,7 +21,6 @@ RUN if [ -n "$APT_MIRROR" ]; then \
         apt update; \
     fi && apt install -y \
         git \
-        expect \
         curl
 
 WORKDIR /app

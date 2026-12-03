@@ -27,12 +27,19 @@ pipeline {
     stage('Setup') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'openlibrary-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          sh "mkdir $PYWIKIBOT_DIR"
-          sh "pwb generate_user_files -family:wikidata -lang:wikidata -user:$USERNAME -dir:$PYWIKIBOT_DIR"
-          sh 'expect login-pywikibot.tcl'
+          // Single-quoted so the shell, not Groovy, expands the credentials
+          sh '''
+            mkdir "$PYWIKIBOT_DIR"
+            pwb generate_user_files -family:wikidata -lang:wikidata -user:"$USERNAME" -dir:"$PYWIKIBOT_DIR"
+            echo 'password_file = "user-password.cfg"' >> "$PYWIKIBOT_DIR/user-config.py"
+            # pywikibot reads the password from here when logging in; keep it private
+            (umask 077 && python3 -c 'import os; print(repr((os.environ["USERNAME"], os.environ["PASSWORD"])))' > "$PYWIKIBOT_DIR/user-password.cfg")
+            # Fail early on bad credentials rather than at the job's first edit
+            pwb login
+          '''
         }
         withCredentials([usernamePassword(credentialsId: 'wikidata-bot-credentials', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-          sh 'expect login-openlibrary-client.tcl'
+          sh 'python3 configure-openlibrary-client.py'
         }
       }
     }
