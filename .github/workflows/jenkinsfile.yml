@@ -1,0 +1,41 @@
+name: Validate Jenkinsfile
+
+on:
+  pull_request:
+    paths:
+      - Jenkinsfile
+      - .github/jenkins/**
+      - .github/workflows/jenkinsfile.yml
+  push:
+    branches: [master]
+    paths:
+      - Jenkinsfile
+      - .github/jenkins/**
+      - .github/workflows/jenkinsfile.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start Jenkins
+        run: |
+          docker build -t jenkinsfile-lint .github/jenkins
+          docker run -d --name jenkins -p 127.0.0.1:8080:8080 jenkinsfile-lint
+          for _ in $(seq 90); do
+            curl -sf -o /dev/null http://127.0.0.1:8080/login && exit 0
+            sleep 2
+          done
+          docker logs jenkins
+          exit 1
+      # Checks structure, sections, conditions and step arguments; misspelled
+      # step names inside steps {} still only fail at run time.
+      - name: Validate Jenkinsfile
+        run: |
+          result=$(curl -s -X POST -F "jenkinsfile=<Jenkinsfile" \
+            http://127.0.0.1:8080/pipeline-model-converter/validate)
+          echo "$result"
+          echo "$result" | grep -q "Jenkinsfile successfully validated."
