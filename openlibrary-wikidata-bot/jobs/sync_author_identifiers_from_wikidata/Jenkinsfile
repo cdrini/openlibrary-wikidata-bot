@@ -26,6 +26,7 @@ pipeline {
       string(name: 'HTTPS_PROXY', defaultValue: params.HTTPS_PROXY ?: '', description: 'An HTTPS proxy URL, if needed')
       string(name: 'HTTPS_PROXY_CREDENTIALS_ID', defaultValue: params.HTTPS_PROXY_CREDENTIALS_ID ?: '', description: 'ID of a username/password credential to log in to HTTPS_PROXY with while the job runs, if needed')
       string(name: 'NO_PROXY', defaultValue: params.NO_PROXY ?: '', description: 'A comma-separated list of hosts to not proxy')
+      string(name: 'LIMIT', defaultValue: params.LIMIT ?: '', description: 'Max authors to edit; empty for no limit')
   }
   agent {
     dockerfile {
@@ -57,7 +58,8 @@ pipeline {
           python3 -c 'import gzip, shutil, sys, urllib.request; shutil.copyfileobj(gzip.open(urllib.request.urlopen(sys.argv[1])), sys.stdout.buffer)' \
             "https://openlibrary.org/data/ol_dump_wikidata_latest.txt.gz" > ol_dump_wikidata.tsv
         '''
-        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv"'
+        // Build parameters are also env vars; reading the limit in the shell keeps it out of Groovy interpolation
+        shWithProxyCredentials 'python3 openlibrary-wikidata-bot/jobs/sync_author_identifiers_from_wikidata/sync_author_identifiers_from_wikidata.py --sql-path="ol_dump_wikidata.tsv" ${LIMIT:+--limit="$LIMIT"}'
       }
     }
   }

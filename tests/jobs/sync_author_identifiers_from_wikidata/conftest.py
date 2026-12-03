@@ -37,7 +37,7 @@ def run_job(job, tmp_path, dump_rows, ol_server, problems_csv):
     written to a TSV the way the Jenkinsfile's dump is. An item that is a str is
     written as-is, so a test can feed the job JSON it can't parse.
     """
-    def _run_job(*qids, dry_run=False):
+    def _run_job(*qids, dry_run=False, limit=None):
         sql_path = tmp_path / 'ol_dump_wikidata.tsv'
         with open(sql_path, 'w', newline='', encoding='utf-8') as f:
             writer = csv.writer(f, delimiter='\t', lineterminator='\n')
@@ -48,6 +48,6 @@ def run_job(job, tmp_path, dump_rows, ol_server, problems_csv):
                     item if isinstance(item, str) else json.dumps(item),
                     dump_rows[qid]['updated'],
                 ])
-        job.consolidate_remote_author_ids(str(sql_path), dry_run=dry_run)
+        job.consolidate_remote_author_ids(str(sql_path), dry_run=dry_run, limit=limit)
 
     return _run_job

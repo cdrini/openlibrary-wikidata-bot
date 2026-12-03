@@ -338,6 +338,13 @@ def test_first_dump_row_is_synced(job, run_job, ol_server):
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A', 'OL11968931A']
 
 
+
+def test_limit_stops_after_that_many_edited_authors(job, run_job, ol_server):
+    # Q2773193's author has nothing new, so it doesn't count towards the limit.
+    run_job('Q2773193', 'Q30174484', 'Q6139777', limit=1)
+
+    assert list(get_saved_authors_by_olid(ol_server)) == ['OL10649806A']
+
 MISSING_AUTHOR_PROBLEM = [
     'OL999999999A', '', 'openlibrary_author_fetch_failed', 'ol_id',
     '404 Client Error: Not Found for url: https://openlibrary.org/authors/OL999999999A.json',
