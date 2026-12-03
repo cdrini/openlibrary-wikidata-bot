@@ -172,13 +172,14 @@ def test_author_listing_another_qid_is_reported_not_saved(job, run_job, ol_serve
     ]]
 
 
-def test_author_with_nothing_new_is_still_saved(job, run_job, ol_server, ol_responses):
-    # CURRENT BEHAVIOUR: OL103823A already has every ID Q2773193 has, but is
-    # PUT anyway (infobase drops the no-op save server-side).
-    run_job('Q2773193')
+def test_author_with_nothing_new_isnt_saved(job, run_job, ol_server, problems_csv, caplog):
+    # OL103823A already has every ID Q2773193 has.
+    with caplog.at_level(logging.INFO, logger=job.logger.name):
+        run_job('Q2773193')
 
-    saved = get_saved_authors_by_olid(ol_server)['OL103823A']
-    assert saved['remote_ids'] == ol_responses['/authors/OL103823A.json']['remote_ids']
+    assert ol_server == []
+    assert 'new remote_ids' not in caplog.text
+    assert read_problems(problems_csv) == []
 
 
 def test_conflicting_identifier_skips_author(job, run_job, ol_server, problems_csv):
@@ -193,7 +194,11 @@ def test_conflicting_identifier_skips_author(job, run_job, ol_server, problems_c
     ]]
 
 
-def test_multiple_wikidata_values_are_reported_not_merged(job, run_job, ol_server, problems_csv):
+def test_multiple_wikidata_values_are_reported_not_merged(job, run_job, ol_server, ol_responses, problems_csv):
+    # OL10817297A already has every other ID; its QID is removed so the
+    # author has something to save.
+    del ol_responses['/authors/OL10817297A.json']['remote_ids']['wikidata']
+
     run_job('Q25675725')
 
     assert read_problems(problems_csv) == [[
@@ -231,8 +236,12 @@ def test_redirect_to_another_matched_author_counts_once(job, run_job, ol_server,
     assert read_problems(problems_csv) == []
 
 
-def test_redirect_chain_is_followed(job, run_job, ol_server, problems_csv):
+def test_redirect_chain_is_followed(job, run_job, ol_server, ol_responses, problems_csv):
     # OL6638628A -> OL6630423A -> OL1037926A, all three listed on Q16037615.
+    # OL1037926A already has every ID; its QID is removed so the author has
+    # something to save.
+    del ol_responses['/authors/OL1037926A.json']['remote_ids']['wikidata']
+
     run_job('Q16037615')
 
     assert list(get_saved_authors_by_olid(ol_server)) == ['OL1037926A']
