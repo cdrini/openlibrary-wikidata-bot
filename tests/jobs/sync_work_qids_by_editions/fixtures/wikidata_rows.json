@@ -1,0 +1,114 @@
+[
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q100710623"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL2406795M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q2739687"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q100710623"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL2406795M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q6948413"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q116194225"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL28343259M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q213019"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q116195223"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL11338575M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q213019"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q116200196"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL37074932M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q191540"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q126552391"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL13311266M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q126552072"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q135404504"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL59485988M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q131981798"
+    }
+  },
+  {
+    "edition": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q138649495"
+    },
+    "olid": {
+      "type": "literal",
+      "value": "OL24608088M"
+    },
+    "work": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q743180"
+    }
+  }
+]

@@ -1,0 +1,962 @@
+{
+  "/books/OL11338575M.json": {
+    "identifiers": {
+      "wikidata": [
+        "Q116195223"
+      ]
+    },
+    "title": "War of the Worlds",
+    "authors": [
+      {
+        "key": "/authors/OL13066A"
+      }
+    ],
+    "publish_date": "September 1986",
+    "publishers": [
+      "Cassette Works Audio"
+    ],
+    "weight": "5.6 ounces",
+    "physical_format": "Audio Cassette",
+    "contributions": [
+      "Ken Erickson (Contributor)"
+    ],
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "source_records": [
+      "amazon:0899261752"
+    ],
+    "isbn_13": [
+      "9780899261751"
+    ],
+    "isbn_10": [
+      "0899261752"
+    ],
+    "oclc_numbers": [
+      "15199546"
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "physical_dimensions": "6.2 x 5 x 0.8 inches",
+    "key": "/books/OL11338575M",
+    "works": [
+      {
+        "key": "/works/OL52114W"
+      }
+    ],
+    "latest_revision": 6,
+    "revision": 6,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-30T09:38:13.731961"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-01-29T18:27:35.293941"
+    }
+  },
+  "/books/OL13311266M.json": {
+    "identifiers": {
+      "goodreads": [
+        "1673062"
+      ],
+      "wikidata": [
+        "Q126552391"
+      ]
+    },
+    "title": "El Ultimo Carnaval",
+    "authors": [
+      {
+        "key": "/authors/OL3047183A"
+      },
+      {
+        "key": "/authors/OL3047175A"
+      }
+    ],
+    "publish_date": "April 2001",
+    "publishers": [
+      "Siruela"
+    ],
+    "physical_format": "Paperback",
+    "isbn_13": [
+      "9788478445325"
+    ],
+    "covers": [
+      5271471
+    ],
+    "languages": [
+      {
+        "key": "/languages/spa"
+      }
+    ],
+    "isbn_10": [
+      "8478445323"
+    ],
+    "subjects": [
+      "History - General",
+      "Art & Art Instruction"
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "source_records": [
+      "amazon:8478445323"
+    ],
+    "key": "/books/OL13311266M",
+    "latest_revision": 6,
+    "revision": 6,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-30T20:50:18.033121"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-01-31T10:56:02.638617"
+    }
+  },
+  "/books/OL2406795M.json": {
+    "other_titles": [
+      "Myra Breckinridge.",
+      "Myron."
+    ],
+    "publishers": [
+      "Vintage Books"
+    ],
+    "number_of_pages": 417,
+    "series": [
+      "Vintage contemporaries"
+    ],
+    "lc_classifications": [
+      "PS3543.I26 M9 1987"
+    ],
+    "key": "/books/OL2406795M",
+    "authors": [
+      {
+        "key": "/authors/OL2657944A"
+      }
+    ],
+    "publish_places": [
+      "New York"
+    ],
+    "contributions": [
+      "Vidal, Gore, 1925-"
+    ],
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "pagination": "x, 417 p. ;",
+    "source_records": [
+      "marc:marc_records_scriblio_net/part19.dat:106214229:780",
+      "marc:marc_loc_2016/BooksAll.2016.part18.utf8:21152659:731",
+      "marc:marc_columbia/Columbia-extract-20221130-004.mrc:77643955:1047",
+      "marc:harvard_bibliographic_metadata/20220215_030.bib.mrc:132652938:2451"
+    ],
+    "title": "Myra Breckinridge ; Myron",
+    "dewey_decimal_class": [
+      "813/.54"
+    ],
+    "identifiers": {
+      "goodreads": [
+        "278430"
+      ],
+      "wikidata": [
+        "Q100710623"
+      ],
+      "librarything": [
+        "6005083"
+      ]
+    },
+    "edition_name": "1st Vintage contemporaries ed.",
+    "lccn": [
+      "87040002"
+    ],
+    "isbn_10": [
+      "0394754441"
+    ],
+    "publish_date": "1987",
+    "publish_country": "nyu",
+    "by_statement": "Gore Vidal.",
+    "work_title": [
+      "Myra Breckinridge"
+    ],
+    "works": [
+      {
+        "key": "/works/OL98029W"
+      }
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "oclc_numbers": [
+      "15316970"
+    ],
+    "latest_revision": 10,
+    "revision": 10,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2008-04-01T03:28:50.625462"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-02-01T05:44:35.599544"
+    }
+  },
+  "/books/OL24608088M.json": {
+    "title": "On the Road: The Original Scroll (Penguin Classics Deluxe Edition)",
+    "publish_date": "August 2008",
+    "publishers": [
+      "Penguin classics"
+    ],
+    "source_records": [
+      "marc:marc_openlibraries_sanfranciscopubliclibrary/sfpl_chq_2018_12_24_run03.mrc:209662823:5233",
+      "bwb:9780143105466",
+      "midcolumbia:1590340"
+    ],
+    "covers": [
+      6686986
+    ],
+    "isbn_13": [
+      "9780143105466"
+    ],
+    "local_id": [
+      "urn:sfpl:31223076838995",
+      "urn:sfpl:31223114293682",
+      "urn:sfpl:31223076839142",
+      "urn:sfpl:31223076839043",
+      "urn:sfpl:31223115790256",
+      "urn:sfpl:31223091183047",
+      "urn:sfpl:31223091183039",
+      "urn:sfpl:31223125317025",
+      "urn:sfpl:31223114293633",
+      "urn:sfpl:31223076839076",
+      "urn:sfpl:31223107057086",
+      "urn:sfpl:31223107057094",
+      "urn:sfpl:31223114293708",
+      "urn:sfpl:31223114293716",
+      "urn:sfpl:31223114293641",
+      "urn:sfpl:31223114293674",
+      "urn:sfpl:31223114293666",
+      "urn:sfpl:31223114293658",
+      "urn:sfpl:31223114293690",
+      "urn:sfpl:31223115790264"
+    ],
+    "ocaid": "onroadoriginal00peng",
+    "type": {
+      "key": "/type/edition"
+    },
+    "author": [
+      "Kerouac, Jack, 1922-1969."
+    ],
+    "lexile": "940",
+    "key": "/books/OL24608088M",
+    "works": [
+      {
+        "key": "/works/OL65906W"
+      }
+    ],
+    "latest_revision": 8,
+    "revision": 8,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2011-02-22T19:51:14.756258"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2025-03-11T04:18:56.518589"
+    }
+  },
+  "/books/OL28343259M.json": {
+    "identifiers": {
+      "wikidata": [
+        "Q116194225"
+      ]
+    },
+    "title": "War of the Worlds the Excl",
+    "authors": [
+      {
+        "key": "/authors/OL13066A"
+      }
+    ],
+    "publish_date": "Jul 18, 2009",
+    "publishers": [
+      "Penguin Books Ltd"
+    ],
+    "physical_format": "paperback",
+    "source_records": [
+      "amazon:0141045418",
+      "bwb:9780141045412",
+      "promise:bwb_daily_pallets_2021-01-13"
+    ],
+    "covers": [
+      10291707
+    ],
+    "isbn_13": [
+      "9780141045412"
+    ],
+    "isbn_10": [
+      "0141045418"
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "local_id": [
+      "urn:bwbsku:TU-193-895"
+    ],
+    "key": "/books/OL28343259M",
+    "works": [
+      {
+        "key": "/works/OL52114W"
+      }
+    ],
+    "latest_revision": 8,
+    "revision": 8,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2020-07-18T05:40:50.122724"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2023-01-29T17:38:07.467711"
+    }
+  },
+  "/books/OL37074932M.json": {
+    "identifiers": {
+      "wikidata": [
+        "Q116200196"
+      ]
+    },
+    "title": "New Moon",
+    "publish_date": "2006-09",
+    "publishers": [
+      "Megan Tingley Books"
+    ],
+    "type": {
+      "key": "/type/edition"
+    },
+    "isbn_10": [
+      "0316160199"
+    ],
+    "ocaid": "newmoon0000meye_c4q3",
+    "languages": [
+      {
+        "key": "/languages/eng"
+      }
+    ],
+    "covers": [
+      12643332
+    ],
+    "key": "/books/OL37074932M",
+    "works": [
+      {
+        "key": "/works/OL5720027W"
+      }
+    ],
+    "lccn": [
+      "2006012309"
+    ],
+    "lc_classifications": [
+      "PZ7.M57188 New 2006"
+    ],
+    "oclc_numbers": [
+      "69104227"
+    ],
+    "source_records": [
+      "marc:harvard_bibliographic_metadata/20220215_040.bib.mrc:113457749:2917"
+    ],
+    "description": {
+      "type": "/type/text",
+      "value": "When the Cullens, including her beloved Edward, leave Forks rather than risk revealing that they are vampires, it is almost too much for eighteen-year-old Bella to bear, but she finds solace in her friend Jacob until he is drawn into a \"cult\" and changes in terrible ways."
+    },
+    "number_of_pages": 563,
+    "latest_revision": 6,
+    "revision": 6,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2022-02-22T12:23:51.200558"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-05-18T03:00:04.272286"
+    }
+  },
+  "/books/OL59485988M.json": {
+    "key": "/books/OL59485988M",
+    "type": {
+      "key": "/type/delete"
+    },
+    "latest_revision": 2,
+    "revision": 2,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2025-07-06T08:50:47.066191"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-03-10T04:22:19.920629"
+    }
+  },
+  "/works/OL52114W.json": {
+    "description": {
+      "type": "/type/text",
+      "value": "The ultimate science fiction classic: for more than one hundred years, this compelling tale of the Martian invasion of Earth has enthralled readers with a combination of imagination and incisive commentary on the imbalance of power that continues to be relevant today. The style is revolutionary for its era, employing a sophisticated first and third person account of the events which is both personal and focused on the holistic downfall of Earth's society. The Martians, as evil, mechanical and unknown a threat they are, remain daunting in today's society, where, despite technology's mammoth advances, humanity's hegemony over Earth is yet to be called into question. In Well's introduction to the book, where the character discusses with the later deceased Ogilvy about astronomy and the possibility of alien life defeating the 'savage' (to them) nineteenth-century Britain, is he insinuating that this is the truth and fate of humanity? It's up to you to decide…"
+    },
+    "title": "The War of the Worlds",
+    "covers": [
+      36314,
+      3033885,
+      8783110,
+      8231837,
+      6987585,
+      7885473,
+      109079,
+      312127,
+      760706,
+      869673,
+      368511,
+      1805152,
+      313347,
+      5275700,
+      4965051,
+      4655136,
+      278195,
+      840060,
+      274784,
+      10002855,
+      7642602,
+      7816537,
+      8027022,
+      8435320,
+      8442992,
+      8447770,
+      8733506,
+      8761227,
+      8765620,
+      8782773,
+      8824062,
+      9067387,
+      10292525,
+      8819870,
+      9182038,
+      9343672,
+      9827640,
+      10146362,
+      10464272,
+      11135440,
+      11938003,
+      9086844,
+      10290619,
+      11454704,
+      12070939,
+      10493530,
+      10291699,
+      11740945,
+      11798755,
+      11227546,
+      8445211,
+      10291707,
+      11603631,
+      8434805,
+      10291719,
+      10624882,
+      11214661,
+      4910784,
+      11489914,
+      12107465,
+      2114107,
+      998599,
+      8265433,
+      10849285,
+      10854284,
+      11195402,
+      12208018,
+      12226924,
+      7327888,
+      10774345,
+      11466596,
+      11663590,
+      8457111,
+      12082194,
+      8750386
+    ],
+    "key": "/works/OL52114W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL13066A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subjects": [
+      "Imaginary wars and battles",
+      "Juvenile fiction",
+      "Space warfare",
+      "Science Fiction & Fantasy",
+      "Fiction",
+      "Diseases",
+      "Martians",
+      "Invasions",
+      "Classic Literature",
+      "Open Library Staff Picks",
+      "open_syllabus_project",
+      "English Science fiction",
+      "Imaginary wars and battles in literature",
+      "Science fiction",
+      "Space vehicles",
+      "Earth",
+      "Romance Ingles",
+      "Fiction, science fiction, general",
+      "British and irish fiction (fictional works by one author)",
+      "Fiction, fantasy, general",
+      "Children's fiction",
+      "Examinations",
+      "Vocabulary",
+      "SAT (Educational test)",
+      "English language",
+      "Study guides",
+      "Fiction, action & adventure",
+      "Life on other planets",
+      "War stories",
+      "Extraterrestrial beings, fiction",
+      "Outer space, fiction",
+      "Literature",
+      "English literature",
+      "Seres extraterrestres",
+      "Extraterrestrial beings",
+      "Ficcion",
+      "Guerra espacial",
+      "Fiction, science fiction, action & adventure",
+      "Human-alien encounters",
+      "Comic books, strips",
+      "Adaptations",
+      "Graphic novels",
+      "Aladdin (legendary character), fiction",
+      "War, fiction",
+      "Adventure and adventurers, fiction",
+      "Guerras imaginarias",
+      "Novela",
+      "Guerra",
+      "Life on other planets, fiction",
+      "Fiction, war & military",
+      "Imaginary wars and battles -- Fiction",
+      "Space warfare -- Fiction",
+      "Mars (Planet) -- Fiction",
+      "Imaginary wars and battles--fiction",
+      "Space warfare--fiction",
+      "Pr5774 .w3 2005dx",
+      "823.912",
+      "Long Now Manual for Civilization",
+      "Mars (planet)"
+    ],
+    "genres": [
+      "/tags/OL179T",
+      "/tags/OL174T",
+      "/tags/OL169T",
+      "/tags/OL164T"
+    ],
+    "literary_forms": [
+      {
+        "key": "/tags/OL183T"
+      }
+    ],
+    "latest_revision": 46,
+    "revision": 46,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-15T16:30:47.596577"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-11-25T13:46:42.564443"
+    }
+  },
+  "/works/OL5720027W.json": {
+    "title": "New Moon",
+    "covers": [
+      12643406,
+      6307595,
+      2295956,
+      2379001,
+      6304245,
+      10509029,
+      10521677,
+      10836523,
+      188529,
+      6373012,
+      3366727,
+      6874317,
+      10656773,
+      7399492,
+      8342877,
+      8336103,
+      8397957,
+      8445301,
+      8596348,
+      10450471,
+      10450472,
+      10492748,
+      11501113,
+      12115194,
+      12357823,
+      12357849,
+      9288209,
+      12908195,
+      14075307
+    ],
+    "key": "/works/OL5720027W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL1391085A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subjects": [
+      "series: Twilight",
+      "series:Luz_e_Escuridão",
+      "Vampires",
+      "Juvenile fiction",
+      "Werewolves",
+      "High schools",
+      "Schools",
+      "Vampiros",
+      "Hombres lobo",
+      "Fiction",
+      "Ficción",
+      "Escuelas secundarias",
+      "Washington (State)",
+      "nyt:series_books=2008-03-15",
+      "New York Times bestseller",
+      "Vampires -- Fiction",
+      "Werewolves -- Fiction",
+      "High schools -- Fiction",
+      "Schools -- Fiction",
+      "Vampires -- Juvenile fiction",
+      "Werewolves -- Juvenile fiction",
+      "High schools -- Juvenile fiction",
+      "Schools -- Juvenile fiction",
+      "Washington (State) -- Fiction",
+      "Washington (State) -- Juvenile fiction",
+      "Barn- och ungdomslitteratur",
+      "Romance",
+      "Skolan",
+      "School stories",
+      "Dating & Sex",
+      "Paranormal",
+      "Social Themes",
+      "Kärlek",
+      "Vampyrer",
+      "Paranormal, Occult & Supernatural",
+      "Vampires, fiction",
+      "Children's fiction",
+      "Werewolves, fiction",
+      "Schools, fiction",
+      "Washington (state), fiction",
+      "Love, fiction",
+      "Love",
+      "Novela",
+      "Fantasy",
+      "Media Tie-In",
+      "School & Education",
+      "Spanish language",
+      "Reading materials",
+      "nyt:series_books=2010-07-11",
+      "Large type books",
+      "Edward Cullen (Fictitious character)",
+      "Bella Swan (Fictitious character)",
+      "Vietnamese fiction",
+      "Cullen, Edward (Personnage fictif)",
+      "Interpersonal relations",
+      "Ecoles",
+      "Romans, nouvelles, etc. pour la jeunesse",
+      "Portuguese language materials",
+      "Romance fiction",
+      "Horror tales",
+      "Phantastische Literatur",
+      "Polish language materials",
+      "Young adult fiction, romance, general",
+      "Young adult fiction, fantasy, general",
+      "Comic books, strips",
+      "Graphic novels",
+      "Romans, nouvelles",
+      "Loups-garous",
+      "Paranormal fiction",
+      "Écoles secondaires",
+      "Écoles",
+      "Young adult fiction"
+    ],
+    "description": {
+      "type": "/type/text",
+      "value": "I felt like I was trapped in one of those terrifying nightmares. For Bella Swan, there is one thing more important than life itself: Edward Cullen. But being in love with a vampire is even more dangerous than Bella ever could have imagined. Edward has already rescued Bella from the clutches of one evil vampire, but now, as their daring relationship threatens all that is near and dear to them, they realize their troubles may be just beginning. Legions of readers entranced by the New York Times bestseller Twilight are hungry for the continuing story of star-crossed lovers Bella and Edward. In New Moon, Stephenie Meyer delivers another irresistible combination of romance and suspense with a supernatural spin. Passionate, riveting, and full of surprising twists and turns, this vampire love saga is well on its way to literary immortality. -- Container.\r\n\r\nLove stories. Horror fiction. Now in a Special Trade Demy Paperback Edition. The dramatic sequel to TWILIGHT, following the tale of Bella, a teenage girl whose love for a vampire gets her into trouble. I stuck my finger under the edge of the paper and jerked it under the tape. 'Shoot, ' I muttered when the paper sliced my finger. A single drop of blood oozed from the tiny cut. It all happened very quickly then. 'No!' Edward roared ... Dazed and disorientated, I looked up from the bright red blood pulsing out of my arm - and into the fevered eyes of the six suddenly ravenous vampires. For Bella Swan, there is one thing more important than life itself: Edward Cullen. But being in love with a vampire is more dangerous than Bella ever could have imagined. Edward has already rescued Bella from the clutches of an evil vampire but now, as their daring relationship threatens all that is near and dear to them, they realise their troubles may just be beginning."
+    },
+    "subject_places": [
+      "Italy",
+      "Washington (State)",
+      "Seattle (Wash.)",
+      "Seattle",
+      "Washington (État)"
+    ],
+    "subject_people": [
+      "Bella",
+      "Edward",
+      "Jacob",
+      "Mike",
+      "Jessica",
+      "Renee",
+      "Charlie"
+    ],
+    "subject_times": [
+      "modern time"
+    ],
+    "genres": [
+      "/tags/OL177T",
+      "/tags/OL171T",
+      "/tags/OL169T"
+    ],
+    "latest_revision": 18,
+    "revision": 18,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-12-10T11:08:50.857829"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-11-24T08:38:06.009573"
+    }
+  },
+  "/works/OL65906W.json": {
+    "description": "Described as everything from a \"last gasp\" of romantic fiction to a founding text of the Beat Generation movement, this story amounts to a nonfiction novel (as critics were later to describe some works).  Unpublished writer buddies wander from coast to coast in search of whatever they find, eager for experience.  Kerouac's spokesman is Sal Paradise (himself) and real-life friend Neal Casady appears as Dean Moriarty.",
+    "title": "On The Road",
+    "covers": [
+      34655,
+      110557,
+      109170,
+      538398,
+      9253485,
+      6423481,
+      1632460,
+      8020132,
+      6686986,
+      8537403,
+      8743695,
+      9364268,
+      381545,
+      12109242,
+      12520159,
+      297600,
+      106199,
+      1014233,
+      12281755,
+      6256061,
+      968207,
+      12394805,
+      13891691,
+      9864541,
+      10380474,
+      13207932,
+      14920875
+    ],
+    "key": "/works/OL65906W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL21491A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "subject_people": [
+      "Jack Kerouac",
+      "Neal Casady"
+    ],
+    "subject_times": [
+      "1950s USA",
+      "xian dai"
+    ],
+    "subjects": [
+      "Beat generation",
+      "Fiction",
+      "Autobiographical fiction",
+      "Beat generation in literature",
+      "History and criticism",
+      "American Autobiographical fiction",
+      "Literature",
+      "Classic Literature",
+      "Beat generation -- Fiction",
+      "Beats (Persons)",
+      "Bohemianism",
+      "Drugs",
+      "Jazz",
+      "Kerouac, Jack, 1922-1969",
+      "Literature - Classics / Criticism",
+      "Literature: Classics",
+      "Classics",
+      "Fiction / Literary",
+      "Page proofs (Printing)",
+      "Reading Level-Grade 11",
+      "Reading Level-Grade 10",
+      "Reading Level-Grade 12",
+      "NOVELAS ESTADOUNIDENSES",
+      "American fiction (fictional works by one author)",
+      "English language",
+      "Study guides",
+      "Examinations",
+      "Beats (Persons) in literature",
+      "New York Times reviewed",
+      "Criticism and interpretation",
+      "On the road (Kerouac, Jack)",
+      "Beatniks",
+      "Romans, nouvelles",
+      "American fiction",
+      "Translations into Chinese",
+      "American literature",
+      "Literary",
+      "Audio - Fiction - General",
+      "Audio Adult: Books On Tape",
+      "General",
+      "Modern fiction",
+      "Chang pian xiao shuo"
+    ],
+    "lc_classifications": [
+      "PS3521.E735 O5345 1996"
+    ],
+    "first_publish_date": "1996",
+    "dewey_number": [
+      "813/.54"
+    ],
+    "subject_places": [
+      "United States",
+      "mei guo"
+    ],
+    "links": [
+      {
+        "title": "New York Times review",
+        "url": "http://www.nytimes.com/2007/08/19/books/review/Sante2-t-1.html",
+        "type": {
+          "key": "/type/link"
+        }
+      }
+    ],
+    "identifiers": {
+      "librarything": [
+        "3207"
+      ],
+      "wikidata": [
+        "Q743180"
+      ]
+    },
+    "genres": [
+      "/tags/OL174T"
+    ],
+    "literary_forms": [
+      {
+        "key": "/tags/OL183T"
+      }
+    ],
+    "latest_revision": 23,
+    "revision": 23,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-16T02:23:26.818127"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-11-17T09:05:43.461782"
+    }
+  },
+  "/works/OL98029W.json": {
+    "description": {
+      "type": "/type/text",
+      "value": "No one remains untouched by the luscious Myra Breckinridge's quest for Hollywood fame. Her job teaching Empathy and Posture at the Academy of Drama and Modeling gives her the perfect opportunity to vamp, scheme, and seduce her way into the undiscovered lives and passions of others - while trying to keep a few secrets of her own. In the sequel, Myron, the Breckinridge saga takes an increasingly bizarre turn.\r\n\r\nMyron seems to be an inconspicuous man with a sweet wife and a Chinese catering business, and Myra - still determined to become a megastar - wages an outrageous battle for hormonal supremacy over the body she shares with Myron. Gore Vidal leads us through the movie-star world of the fabulous forties as Myra attempts to alter cinema history."
+    },
+    "title": "Myra Breckinridge",
+    "covers": [
+      6308580,
+      4997967,
+      8807671,
+      9350868,
+      6795007,
+      6876443,
+      6877824,
+      -1
+    ],
+    "subject_places": [
+      "Hollywood",
+      "U.S.A."
+    ],
+    "subjects": [
+      "Fiction",
+      "Satire",
+      "Transsexuals",
+      "American literature",
+      "American fiction (fictional works by one author)",
+      "LGBTQ fiction before Stonewall",
+      "FICTION / Satire",
+      "FICTION / Classics",
+      "Gender transition in literature",
+      "Transexuales",
+      "Novela",
+      "Male-to-female transsexuals",
+      "Motion picture industry"
+    ],
+    "key": "/works/OL98029W",
+    "authors": [
+      {
+        "author": {
+          "key": "/authors/OL2657944A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      },
+      {
+        "author": {
+          "key": "/authors/OL15318563A"
+        },
+        "type": {
+          "key": "/type/author_role"
+        }
+      }
+    ],
+    "subject_times": [
+      "1960s"
+    ],
+    "type": {
+      "key": "/type/work"
+    },
+    "genres": [
+      "/tags/OL178T"
+    ],
+    "latest_revision": 27,
+    "revision": 27,
+    "created": {
+      "type": "/type/datetime",
+      "value": "2009-10-17T16:58:29.600954"
+    },
+    "last_modified": {
+      "type": "/type/datetime",
+      "value": "2026-09-01T13:10:25.336256"
+    }
+  }
+}
